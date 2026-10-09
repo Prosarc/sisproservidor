@@ -327,6 +327,7 @@ public function index(Request $request)
 				$this->aplicarFiltroComercialEnQuery($q);
 			})
 			->where('CliCategoria', 'Cliente')
+            ->where('solicitud_servicios.SolSerDelete', 0)
 			->whereYear('solicitud_servicios.created_at', $anio)
 			->orderBy('solicitud_servicios.created_at', 'desc');
 

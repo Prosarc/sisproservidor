@@ -290,7 +290,7 @@ class CreateSolicitudExpressService
         $programacion->FK_ProgVehiculo = $this->resolveVehiculoExpressId();
         $programacion->FK_ProgMan = null;
         $programacion->FK_ProgServi = $solicitudServicio->ID_SolSer;
-        $programacion->FK_ProgConductor = $this->resolveConductorExpressId();
+        $programacion->FK_ProgConductor = 62;
         $programacion->FK_ProgAyudante = null;
         $programacion->ProgVehDelete = 0;
         $programacion->ProgVehStatus = 'Autorizado';

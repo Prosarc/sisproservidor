@@ -132,7 +132,7 @@
 					<div class="input-group-btn">
 						<a method='get' target='_blank' class='btn btn-default'><i class='fas fa-ban fa-lg'></i></a>
 					</div>
-				</div>	
+				</div>
 				@endif
 			</div>
 			{{-- input de la foto del residuo --}}

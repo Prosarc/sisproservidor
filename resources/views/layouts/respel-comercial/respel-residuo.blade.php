@@ -45,7 +45,7 @@
 		<option {{$Respels->RespelIgrosidad == 'Toxico' ? 'selected' : '' }}>Toxico</option>
 		<option {{$Respels->RespelIgrosidad == 'Biologico' ? 'selected' : '' }}>Biologico</option>
 		<option {{$Respels->RespelIgrosidad == 'Corrosivo' ? 'selected' : '' }}>Corrosivo</option>
-		<option {{$Respels->RespelIgrosidad == 'Reactivo' ? 'selected' : '' }}>Reactivo</option> 
+		<option {{$Respels->RespelIgrosidad == 'Reactivo' ? 'selected' : '' }}>Reactivo</option>
 	</select>
 </div>
 <div class="col-md-6">
@@ -74,8 +74,8 @@
 	<label>Ver</label><br>
 	<a method='get' href='{{ asset("/img/TarjetaEmergencia/".$Respels->RespelTarj)}}' target='_blank' class='btn btn-success'><i class='fas fa-search'></i></a>
 </div>
-	
-	
+
+
 <script>
 
 

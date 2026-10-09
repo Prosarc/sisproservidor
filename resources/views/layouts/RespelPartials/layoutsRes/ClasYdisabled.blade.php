@@ -88,6 +88,6 @@
 	<option value="Y45.4" {{$Respels->YRespelClasf4741 == 'Y45.4' ? 'selected' : '' }}>Y45.4</option>
 	<option value="Y45.5" {{$Respels->YRespelClasf4741 == 'Y45.5' ? 'selected' : '' }}>Y45.5</option>
 	<option value="Y45.6" {{$Respels->YRespelClasf4741 == 'Y45.6' ? 'selected' : '' }}>Y45.6</option>
-	
+
 </select>
 <input type="text" hidden="" name="ARespelClasf4741" value="">

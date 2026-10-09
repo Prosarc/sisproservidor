@@ -2,7 +2,7 @@
 	<a href="{{route('ClasificacionY')}}" target="_blank"> Decreto Número 4741
 	</a>
 </label>
-<select name="YRespelClasf4741" class="form-control" disabled>
+<select name="YRespelClasf4741" class="form-control">
 	<option {{$Respels->YRespelClasf4741 == '' ? 'selected' : '' }}>Seleccione...</option>
 	<option {{$Respels->YRespelClasf4741 == 'Y1' ? 'selected' : '' }}>Y1</option>
 	<option {{$Respels->YRespelClasf4741 == 'Y2' ? 'selected' : '' }}>Y2</option>
