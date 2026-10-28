@@ -153,11 +153,28 @@ class ServiceExpressController extends Controller
                 'clientes_express.localidad as ExpressLocalidad',
 
                 // Datos del personal/contacto
-                'personals.PersFirstName',
+                DB::raw("CASE
+                    WHEN solicitud_servicios.FK_Cliente_Express IS NOT NULL THEN clientes_express.encargado
+                    ELSE personals.PersFirstName
+                END as PersFirstName"),
+
+                DB::raw("CASE
+                    WHEN solicitud_servicios.FK_Cliente_Express IS NOT NULL THEN NULL
+                    ELSE personals.PersLastName
+                END as PersLastName"),
+
+                DB::raw("CASE
+                    WHEN solicitud_servicios.FK_Cliente_Express IS NOT NULL THEN NULL
+                    ELSE personals.PersSlug
+                END as PersSlug"),
+
+                DB::raw("COALESCE(clientes_express.correoEmpresa, personals.PersEmail) as PersEmail"),
+                DB::raw("COALESCE(clientes_express.numeroEmpresa, personals.PersCellphone) as PersCellphone"),
+                /* 'personals.PersFirstName',
                 'personals.PersLastName',
                 'personals.PersSlug',
                 'personals.PersEmail',
-                'personals.PersCellphone',
+                'personals.PersCellphone', */
 
                 // Comercial asignado (si aplica)
                 'Comercial.ID_Pers as ComercialID_Pers',

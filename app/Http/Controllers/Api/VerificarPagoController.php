@@ -70,7 +70,7 @@ class VerificarPagoController extends Controller
                     ->where('idCliente', $request->input('idCliente'))
                     ->orderByDesc('id')
                     ->first();
-                $idSolicitud = $datos->id;
+                $idSolicitud = $datos->idSolicitud;
                 $idCliente = (int) $request->input('idCliente');
                 log::info('Este es el ID del cliente recibido: ' . $idCliente);
                 $service = new CreateSolicitudExpressService();

@@ -1220,6 +1220,7 @@ public function index(Request $request)
 			->select('solicitud_servicios.*','personals.PersFirstName','personals.PersLastName', 'personals.PersEmail')
 			->where('solicitud_servicios.SolSerSlug', $id)
 			->first();
+
 		if (!$SolicitudServicio) {
 			abort(404);
 		}
