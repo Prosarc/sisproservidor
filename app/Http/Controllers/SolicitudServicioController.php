@@ -4636,27 +4636,41 @@ public function changestatus(Request $request)
 			$SolicitudServicio->recepcion = null;
 		}
 
-			//Generación de PDF
-				$pdf = PDF::setPaper('letter', 'portrait')->loadView('solicitud-serv.rmtemplateplanta', compact(['SolicitudServicio','Residuos', 'GenerResiduos', 'Cliente',  'SolSerConductor',  'Programaciones',  'totales', 'tratamientos', 'PublicRespels', 'precintosString', 'firmas', 'user']));
-				$nombre = $firmas->SlugFirmas . '.pdf';
-				$path = 'RecibosdeMaterial/' . sprintf("%0s", $nombre);
+	//Generación de PDF
+$pdf = null;
+try {
+if (empty($Residuos) || $Residuos->isEmpty()) {
+throw new \Exception('No hay residuos para generar el PDF del RM');
+}
 
-				Storage::disk('public')->makeDirectory('RecibosdeMaterial');
-				Storage::disk('public')->put($path, $pdf->output());
+$pdf = PDF::setPaper('letter', 'portrait')->loadView('solicitud-serv.rmtemplate', compact(['SolicitudServicio','Residuos', 'GenerResiduos', 'Cliente',  'SolSerConductor',  'Programaciones',  'totales', 'tratamientos', 'PublicRespels', 'precintosString', 'firmas', 'user', 'nombreConductor']));
+$nombre = $firmas->SlugFirmas . '.pdf';
+$path = 'RecibosdeMaterial/' . sprintf("%0s", $nombre);
+Storage::disk('public')->makeDirectory('RecibosdeMaterial');
+Storage::disk('public')->put($path, $pdf->output());
+} catch (\Throwable $e) {
+Log::error('Error generando PDF RM', [
+'servicio_id' => $SolicitudServicio->ID_SolSer ?? null,
+'firmas_id' => $firmas->ID_Firmas ?? null,
+'error' => $e->getMessage(),
+'trace' => $e->getTraceAsString(),
+'residuos_count' => $Residuos->count() ?? 0,
+'gener_residuos_count' => $GenerResiduos->count() ?? 0
+]);
 
-				$pdfPath = storage_path('app/public/RecibosdeMaterial/' . $firmas->SlugFirmas . '.pdf');
-			//Envio de documento al correo
+$pdf = PDF::loadHTML('<html><body style="font-family: Arial, sans-serif; padding: 30px;">'
+. '<h1 style="color:#333;">Vista previa no disponible</h1>'
+. '<p>Ocurrió un error al generar el recibo de material.</p>'
+. '<p><strong>Servicio:</strong> ' . ($SolicitudServicio->ID_SolSer ?? 'N/A') . '</p>'
+. '<p><strong>Detalle:</strong> ' . e($e->getMessage()) . '</p>'
+. '</body></html>');
+}
 
-			Mail::to(self::MAIL_RECIBO_MATERIAL_INTERNO)->send(new SolSerRM($pdf, $pdfPath, $Cliente, $GenerResiduos, $firmas));
-			if (!empty($SolicitudServicio->PersEmail)) {
-				Mail::to($SolicitudServicio->PersEmail)->send(new SolSerRM($pdf, $pdfPath, $Cliente, $GenerResiduos, $firmas));
-			}
-
-			return response($pdf->output(), 200, [
-				'Content-Type' => 'application/pdf',
-				'Content-Disposition' => 'inline; filename="Recibo_Material_' . $SolicitudServicio->ID_SolSer . '.pdf"'
-			]);
-			//return view ('solicitud-serv.rmtemplate', compact('SolicitudServicio','Residuos', 'GenerResiduos', 'Cliente',  'SolSerConductor',  'Programaciones', 'totales', 'tratamientos', 'PublicRespels', 'precintosString', 'firmas'));
+return response($pdf->output(), 200, [
+'Content-Type' => 'application/pdf',
+'Content-Disposition' => 'inline; filename="Recibo_Material_' . $SolicitudServicio->ID_SolSer . '.pdf"'
+]);
+		//return view ('solicitud-serv.rmtemplate', compact('SolicitudServicio','Residuos', 'GenerResiduos', 'Cliente',  'SolSerConductor',  'Programaciones', 'totales', 'tratamientos', 'PublicRespels', 'precintosString', 'firmas'));
 
 		} else {
 
@@ -4989,6 +5003,7 @@ public function changestatus(Request $request)
 	 */
 	public function viewwordtemplate($id, $slug)
 	{
+        //return $id . '-' . $slug;
 		// Priorizar coincidencia exacta por SlugFirmas (flujo de planta).
 		$firmas = DB::table('firmas_servicio')
 			->join('solicitud_servicios', 'solicitud_servicios.ID_SolSer', '=', 'firmas_servicio.FK_SolSer')
@@ -4998,6 +5013,8 @@ public function changestatus(Request $request)
 			->where('solicitud_servicios.SolSerSlug',$slug )
 			->select('firmas_servicio.*', 'clientes.CliName', 'generadors.*')
 			->first();
+
+        //Log::info('RM wordtemplate firma inicial', (array) $firmas);
 
 		// Si la fila por slug no tiene firma aún, intentar usar la fila del mismo servicio
 		// que sí tenga firma (evita "Sin firma registrada" por desalineaciones puntuales).
@@ -5021,7 +5038,7 @@ public function changestatus(Request $request)
 			'slug_firmas_url' => $id,
 			'slug_servicio' => $slug,
 			'id_firmas' => $firmas->ID_Firmas ?? null,
-			'fk_sgener' => $firmas->FK_SGener ?? null,
+			'fk_sgener' => $firmas->FK_SGener ?? $id,
 			'slug_firmas_db' => $firmas->SlugFirmas ?? null,
 			'firma_cliente' => $firmas->FirmaCliente ?? null,
 		]);
@@ -5035,6 +5052,7 @@ public function changestatus(Request $request)
     			->where('solicitud_servicios.SolSerSlug',$slug )
     			->select('firmas_servicio.*', 'clientes.CliName', 'generadors.ID_Gener', 'generadors.GenerNit', 'generadors.GenerName', 'generadors.GenerShortname', 'generadors.GenerCode', 'generadors.GenerType', 'generadors.GenerSlug', 'generadors.FK_GenerCli', 'generadors.GenerDelete')
     			->first();
+                log::info('FIRMA ENCONTRADA 1: ', (array) $firmas);
 		} elseif (!$firmas) {
 		    	// Primero intentar buscar con el FK_SGener específico
 		    	$firmas = DB::table('firmas_servicio')
@@ -5046,6 +5064,8 @@ public function changestatus(Request $request)
     			->select('firmas_servicio.*', 'clientes.CliName', 'generadors.*')
     			->first();
 
+                log::info('FIRMA ENCONTRADA 2: ', (array) $firmas);
+
     		// Si no se encuentra, intentar buscar con FK_SGener = 0 (recepción en planta)
     		if (!$firmas) {
     			$firmas = DB::table('firmas_servicio')
@@ -5056,6 +5076,7 @@ public function changestatus(Request $request)
     				->where('solicitud_servicios.SolSerSlug',$slug )
     				->select('firmas_servicio.*', 'clientes.CliName', 'generadors.*')
     				->first();
+                log::info('FIRMA ENCONTRADA 3: ', (array) $firmas);
     		}
 		}
 

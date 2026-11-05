@@ -32,7 +32,7 @@ class ContactoController extends Controller
         if(in_array(Auth::user()->UsRol, Permisos::CLIENTE)){
             abort(403);
         }else{
-            $ID_Cli = userController::IDClienteSegunUsuario();            
+            $ID_Cli = userController::IDClienteSegunUsuario();
             // independientemente del campo provedor
             $Clientes = Cliente::with(['sedes'])
                 ->whereHas('sedes', function($query) {
@@ -55,7 +55,7 @@ class ContactoController extends Controller
                     }
                 })
                 ->get();
-            
+
             // Cargar tratamientos con sus proveedores para la vista
             $proveedoresConTratamientos = [];
             foreach($Clientes as $cliente) {
@@ -63,7 +63,7 @@ class ContactoController extends Controller
                     $tratamientos = Tratamiento::with(['pretratamientos', 'tarifas_cliente.rangos', 'tarifas_proveedor.rangos'])
                         ->where('FK_TratProv', $sede->ID_Sede)
                         ->where('TratDelete', 0)
-                        ->get();                    
+                        ->get();
                     if($tratamientos->count() > 0) {
                         $proveedoresConTratamientos[] = [
                             'cliente' => $cliente,
@@ -73,7 +73,7 @@ class ContactoController extends Controller
                     }
                 }
             }
-            
+
             return view('contactos.index', compact('Clientes', 'proveedoresConTratamientos'));
         }
     }
@@ -163,7 +163,7 @@ class ContactoController extends Controller
             return redirect()->route('tratamiento.create', ['sede' => $Sede->ID_Sede])
                 ->with('success', 'Proveedor gestor creado. Ahora puede crear el tratamiento asociado.');
         }
-            
+
         return redirect()->route('contactos.index');
     }
 
@@ -185,7 +185,7 @@ class ContactoController extends Controller
             $Sede = Sede::where('FK_SedeCli', $Cliente->ID_Cli)->first();
             $Municipio = Municipio::where('ID_Mun', $Sede->FK_SedeMun)->first();
             $Departamento = Departamento::where('ID_Depart', $Municipio->FK_MunCity)->first();
-            
+
             if($Cliente->CliCategoria === 'Transportador'){
                 $Vehiculos = Vehiculo::where('FK_VehiSede', $Sede->ID_Sede)
                     ->where(function($query){
@@ -202,7 +202,7 @@ class ContactoController extends Controller
                 $tratamientos = Tratamiento::where('FK_TratProv', $Sede->ID_Sede)
                     ->where('TratDelete', 0)
                     ->get();
-                
+
                 // Obtener artículos/productos del proveedor (a través de cotizaciones)
                 $articulos = DB::table('articulo_por_proveedors')
                     ->join('quotations', 'quotations.ID_Cotiz', '=', 'articulo_por_proveedors.FK_ArtCotiz')
@@ -220,7 +220,7 @@ class ContactoController extends Controller
                     )
                     ->orderBy('articulo_por_proveedors.created_at', 'desc')
                     ->get();
-                
+
                 return view('contactos.showProveedor', compact('Cliente', 'Sede', 'Municipio', 'Departamento', 'tratamientos', 'articulos'));
             }
         }
@@ -241,7 +241,7 @@ class ContactoController extends Controller
                 abort(404);
             }
             $Sede = Sede::where('FK_SedeCli', $Cliente->ID_Cli)->first();
-    
+
             $Municipality = Municipio::where('ID_Mun', $Sede->FK_SedeMun)->first();
             $Departament = Departamento::where('ID_Depart', $Municipality->FK_MunCity)->first();
             $Municipios = Municipio::where('FK_MunCity', $Municipality->FK_MunCity)->get();
@@ -298,13 +298,13 @@ class ContactoController extends Controller
         $Cliente->save();
 
         $Vehiculos = Vehiculo::where('FK_VehiSede', $Sede->ID_Sede)->where('VehicDelete', 0)->get();
-        
+
         if($request->input('CliCategoria') === 'Proveedor' && isset($Vehiculos[0])){
             foreach($Vehiculos as $Vehiculo){
                 $Vehiculo->VehicDelete = 1;
                 $Vehiculo->save();
             }
-            
+
         }elseif($request->input('CliCategoria') === 'Transportador' && !isset($Vehiculos[0])){
             $Validate = $request->validate([
                 'VehicPlaca' => 'required|unique:vehiculos,VehicPlaca|max:7|min:7',
@@ -320,7 +320,7 @@ class ContactoController extends Controller
             $Vehiculo->VehicDelete = 0;
             $Vehiculo->FK_VehiSede = $Sede->ID_Sede;
             $Vehiculo->save();
-        }   
+        }
 
         $log = new audit();
         $log->AuditTabla="clientes-contacto";
