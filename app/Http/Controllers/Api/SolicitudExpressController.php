@@ -13,6 +13,38 @@ use App\Services\CreateSolicitudExpressService;
 
 class SolicitudExpressController extends Controller
 {
+    public function tiposResiduo($idSolicitud)
+    {
+        $filas = SolicitudExpress::where('idSolicitud', (int) $idSolicitud)
+            ->orderBy('id')
+            ->get(['tipoResiduo']);
+
+        if ($filas->isEmpty()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No se encontraron registros para ese idSolicitud',
+            ], 404);
+        }
+
+        $residuos = [];
+        foreach ($filas as $fila) {
+            foreach (explode(',', (string) $fila->tipoResiduo) as $residuo) {
+                $residuo = trim($residuo);
+                if ($residuo !== '' && !in_array($residuo, $residuos, true)) {
+                    $residuos[] = $residuo;
+                }
+            }
+        }
+
+        return response()->json([
+            'success' => true,
+            'idSolicitud' => (int) $idSolicitud,
+            'data' => [
+                'tipoResiduo' => implode(', ', $residuos),
+            ],
+        ]);
+    }
+
     /**
      * Endpoint unificado de solicitudes express.
      * Crea una solicitud o actualiza sus datos y tipos de residuo.
