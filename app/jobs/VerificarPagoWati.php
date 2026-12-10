@@ -33,6 +33,7 @@ class VerificarPagoWati implements ShouldQueue
         private string  $numberPhone,
         private ?string $monto,
         private int     $diasMargen = 0,
+        private ?int    $idSolicitud = null,
     ) {}
 
     /** BSUID de WhatsApp, p. ej. CO.1787416719197505 (contactos sin teléfono visible). */
@@ -307,6 +308,9 @@ class VerificarPagoWati implements ShouldQueue
 
     private function guardarResultado(array $resultado): void
     {
+        if ($this->idSolicitud !== null) {
+            $resultado['idSolicitud'] = $this->idSolicitud;
+        }
         $carpeta = storage_path('app/verificaciones');
         if (!file_exists($carpeta)) mkdir($carpeta, 0755, true);
 

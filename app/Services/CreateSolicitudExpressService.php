@@ -29,7 +29,7 @@ class CreateSolicitudExpressService
      * @return SolicitudServicio
      * @throws Exception
      */
-    public function createSolicitud(int $idCliente, int $idSolicitud): SolicitudServicio
+    public function createSolicitud(int $idCliente, int $idSolicitud, ?string $slug = null): SolicitudServicio
     {
         //$idCliente = $datos['idCliente'] ?? null;
        Log::info('Creando SolicitudServicio para idSolicitud: ' . $idSolicitud . ' con datos: ' . $idCliente);
@@ -62,7 +62,7 @@ class CreateSolicitudExpressService
         $solExpress->SolSerAuditable = 0;
         $solExpress->SolSerConductor = 'RAFAEL CAMACHO ACEVEDO';
         $solExpress->SolSerVehiculo = 'NUV-586';
-        $solExpress->SolSerSlug = hash('sha256', rand() . time() . $direccion);
+        $solExpress->SolSerSlug = $slug ?? hash('sha256', rand() . time() . $direccion);
         $solExpress->created_at = now();
         $solExpress->updated_at = now();
         $solExpress->SolSerDelete = 0;
@@ -100,7 +100,7 @@ class CreateSolicitudExpressService
 
         Log::info('GenerSede encontrado o creado con ID: ' . $sGener->ID_GSede . ' para Generador ID: ' . $sGener->FK_GSede);
 
-        $this->createRespel($idSolicitud, $sGener, $solExpress->ID_SolSer);
+        $this->createRespel($idCliente->idSolicitud, $sGener, $solExpress->ID_SolSer);
 
         /* Se guarda la observación inicial del servicio */
         $observacion = new Observacion();
@@ -181,54 +181,56 @@ class CreateSolicitudExpressService
         Log::info('Cotizaciones encontradas para idSolicitud ' . $idSolicitud . ': ' . $cotizaciones);
 
         foreach ($cotizaciones as $cotizacion) {
-            $respel = DB::table('respels')
-                ->where('RespelName', $cotizacion->tipoResiduo)
-                ->first();
+            foreach (array_map('trim', explode(',', (string) $cotizacion->tipoResiduo)) as $tipoResiduo) {
+                $respel = DB::table('respels')
+                    ->where('RespelName', $tipoResiduo)
+                    ->first();
 
-            if (!$respel) {
-                throw new Exception('No se encontró el residuo: ' . $cotizacion->tipoResiduo);
+                if (!$respel) {
+                    throw new Exception('No se encontró el residuo: ' . $tipoResiduo);
+                }
+
+                $respelRequerimiento = DB::table('requerimientos')
+                    ->where('FK_ReqRespel', $respel->ID_Respel)
+                    ->first();
+
+                Log::info('Respel encontrado: ' . json_encode($respel));
+
+                $generResiduo = DB::table('residuos_geners')
+                    ->where('FK_SGener', $sGener->ID_GSede)
+                    ->where('FK_Respel', $respel->ID_Respel)
+                    ->first();
+
+                if (!$generResiduo) {
+                    $generResiduo = new ResiduosGener();
+                    $generResiduo->FK_SGener = $sGener->ID_GSede;
+                    $generResiduo->FK_Respel = $respel->ID_Respel;
+                    $generResiduo->SlugSGenerRes = hash('sha256', rand() . time() . $sGener->ID_GSede . $respel->ID_Respel);
+                    $generResiduo->DeleteSGenerRes = 0;
+                    $generResiduo->save();
+                }
+
+                $solicitudResiduo = new SolicitudResiduo();
+                $solicitudResiduo->SolResKgEnviado = 1;
+                $solicitudResiduo->SolResDelete = 0;
+                $solicitudResiduo->SolResSlug = hash('sha256', rand() . time() . $idSolicitud . $sGener->ID_GSede . $respel->ID_Respel);
+                $solicitudResiduo->FK_SolResSolSer = $solExpress;
+                $solicitudResiduo->FK_SolResRg = $generResiduo->ID_SGenerRes;
+                $solicitudResiduo->SolResTypeUnidad = null;
+                $solicitudResiduo->SolResCantiUnidad = null;
+                $solicitudResiduo->SolResEmbalaje = 'Sacos/Bolsas';
+                $solicitudResiduo->SolResAuditoria = 0;
+                $solicitudResiduo->SolResPrecio = $cotizacion->precio;
+                $solicitudResiduo->auto_SolResFotoDescargue_Pesaje = 0;
+                $solicitudResiduo->auto_SolResFotoTratamiento = 0;
+                $solicitudResiduo->auto_SolResVideoDescargue_Pesaje = 0;
+                $solicitudResiduo->auto_SolResVideoTratamiento = 0;
+                $solicitudResiduo->auto_SolResDevolucion = 0;
+                $solicitudResiduo->auto_SolResAuditoria = 0;
+                $solicitudResiduo->SolResTypePrecio = 0;
+                $solicitudResiduo->FK_SolResRequerimiento = $respelRequerimiento->ID_Req ?? null;
+                $solicitudResiduo->save();
             }
-
-            $respelRequerimiento = DB::table('requerimientos')
-                ->where('FK_ReqRespel', $respel->ID_Respel)
-                ->first();
-
-            Log::info('Respel encontrado: ' . json_encode($respel));
-
-            $generResiduo = DB::table('residuos_geners')
-                ->where('FK_SGener', $sGener->ID_GSede)
-                ->where('FK_Respel', $respel->ID_Respel)
-                ->first();
-
-            if (!$generResiduo) {
-                $generResiduo = new ResiduosGener();
-                $generResiduo->FK_SGener = $sGener->ID_GSede;
-                $generResiduo->FK_Respel = $respel->ID_Respel;
-                $generResiduo->SlugSGenerRes = hash('sha256', rand() . time() . $sGener->ID_GSede . $respel->ID_Respel);
-                $generResiduo->DeleteSGenerRes = 0;
-                $generResiduo->save();
-            }
-
-            $solicitudResiduo = new SolicitudResiduo();
-            $solicitudResiduo->SolResKgEnviado = 1;
-            $solicitudResiduo->SolResDelete = 0;
-            $solicitudResiduo->SolResSlug = hash('sha256', rand() . time() . $idSolicitud . $sGener->ID_GSede . $respel->ID_Respel);
-            $solicitudResiduo->FK_SolResSolSer = $solExpress;
-            $solicitudResiduo->FK_SolResRg = $generResiduo->ID_SGenerRes;
-            $solicitudResiduo->SolResTypeUnidad = null;
-            $solicitudResiduo->SolResCantiUnidad = null;
-            $solicitudResiduo->SolResEmbalaje = 'Sacos/Bolsas';
-            $solicitudResiduo->SolResAuditoria = 0;
-            $solicitudResiduo->SolResPrecio = $cotizacion->precio;
-            $solicitudResiduo->auto_SolResFotoDescargue_Pesaje = 0;
-            $solicitudResiduo->auto_SolResFotoTratamiento = 0;
-            $solicitudResiduo->auto_SolResVideoDescargue_Pesaje = 0;
-            $solicitudResiduo->auto_SolResVideoTratamiento = 0;
-            $solicitudResiduo->auto_SolResDevolucion = 0;
-            $solicitudResiduo->auto_SolResAuditoria = 0;
-            $solicitudResiduo->SolResTypePrecio = 0;
-            $solicitudResiduo->FK_SolResRequerimiento = $respelRequerimiento->ID_Req ?? null;
-            $solicitudResiduo->save();
         }
     }
 

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Jobs\DescargarDocumentosWati;
 use App\Jobs\VerificarPagoWati;
+use App\SolicitudServicio;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -30,6 +31,11 @@ class VerificarPagoController extends Controller
             return response()->json(['error' => 'numberPhone o bsuid es requerido'], 422);
         }
 
+        $idSolicitud = $request->input('idSolicitud');
+        if ($idSolicitud !== null && (!ctype_digit((string) $idSolicitud) || (int) $idSolicitud <= 0)) {
+            return response()->json(['error' => 'idSolicitud debe ser un identificador válido'], 422);
+        }
+
         // Nuevo ciclo de verificación: limpiar marcador y resultado anterior
         $phoneLimpio = VerificarPagoWati::claveIdentificador($numberPhone);
         $marcador    = storage_path('app/verificaciones/' . $phoneLimpio . '.saved');
@@ -41,7 +47,7 @@ class VerificarPagoController extends Controller
             @unlink($resultado);
         }
 
-        $job = new VerificarPagoWati($numberPhone, $monto, $diasMargen);
+        $job = new VerificarPagoWati($numberPhone, $monto, $diasMargen, $idSolicitud === null ? null : (int) $idSolicitud);
         $job->handle();
 
         return response()->json(['ok' => true], 200);
@@ -63,31 +69,75 @@ class VerificarPagoController extends Controller
         }
 
         $resultado = json_decode(file_get_contents($archivo), true);
+        if (!is_array($resultado)) {
+            Log::error('resultado-pago: resultado de verificación inválido', ['phone' => $phone]);
+            return response()->json(['success' => false, 'message' => 'El resultado de pago no es válido'], 500);
+        }
 
         $respuesta = VerificarPagoWati::enriquecerResultado(
-            $resultado ?? [],
+            $resultado,
             $request->input('monto')
         );
 
         if ($respuesta['ok'] && $request->filled('idCliente')) {
+            $idCliente = $request->input('idCliente');
+            $idSolicitud = $resultado['idSolicitud'] ?? null;
+            if (!ctype_digit((string) $idCliente) || (int) $idCliente <= 0
+                || !is_int($idSolicitud) || $idSolicitud <= 0) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Se requiere un idCliente válido y verificar el pago con idSolicitud.',
+                ], 422);
+            }
+
+            $idCliente = (int) $idCliente;
+            $slug = hash('sha256', 'solicitud-express:' . $idSolicitud);
             try {
-                $datos = DB::table('solicitudes_express')
-                    ->where('idCliente', $request->input('idCliente'))
-                    ->orderByDesc('id')
-                    ->first();
-                $idSolicitud = $datos->id;
-                $idCliente = (int) $request->input('idCliente');
-                log::info('Este es el ID del cliente recibido: ' . $idCliente);
-                $service = new CreateSolicitudExpressService();
-                $solicitudServicio = $service->createSolicitud($idCliente, $idSolicitud);
-                } catch (\Exception $e) {
-                    Log::error('Error al crear SolicitudServicio: ' . $e->getMessage());
-                    return response()->json([
-                        'success' => false,
-                        'message' => 'Error interno al procesar la solicitud: ' . $e->getMessage(),
-                    ], 500);
+                $solicitudServicio = DB::transaction(function () use ($idCliente, $idSolicitud, $slug) {
+                    $datos = DB::table('solicitudes_express')
+                        ->where('idSolicitud', $idSolicitud)
+                        ->where('idCliente', $idCliente)
+                        ->orderBy('id')
+                        ->lockForUpdate()
+                        ->first();
+
+                    if (!$datos) {
+                        return response()->json([
+                            'success' => false,
+                            'message' => 'La solicitud no existe o no pertenece al cliente.',
+                        ], 404);
+                    }
+                    if (!$datos->tipoResiduo || trim($datos->tipoResiduo) === '') {
+                        return response()->json([
+                            'success' => false,
+                            'message' => 'La solicitud no tiene residuos registrados.',
+                        ], 422);
+                    }
+
+                    $existente = SolicitudServicio::where('SolSerSlug', $slug)->first();
+                    if ($existente) {
+                        if ($existente->SolSerDelete) {
+                            return response()->json([
+                                'success' => false,
+                                'message' => 'El servicio asociado a la solicitud fue eliminado.',
+                            ], 409);
+                        }
+                        return $existente;
+                    }
+
+                    return app(CreateSolicitudExpressService::class)->createSolicitud($idCliente, (int) $datos->id, $slug);
+                });
+                if ($solicitudServicio instanceof \Illuminate\Http\JsonResponse) {
+                    return $solicitudServicio;
                 }
-            $fechaProgramada = $this->obtenerFechaProgramada((int) $request->input('idCliente'));
+            } catch (\Throwable $e) {
+                Log::error('Error al crear SolicitudServicio: ' . $e->getMessage());
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Error interno al procesar la solicitud: ' . $e->getMessage(),
+                ], 500);
+            }
+            $fechaProgramada = $this->obtenerFechaProgramada((int) $solicitudServicio->ID_SolSer);
             $respuesta['fecha_programada'] = $fechaProgramada;
 
             if ($fechaProgramada) {
@@ -163,13 +213,13 @@ class VerificarPagoController extends Controller
     }
 
     /**
-     * Obtiene la programación vigente más reciente creada para un cliente express.
+     * Obtiene la programación vigente del servicio creado para la solicitud.
      */
-    private function obtenerFechaProgramada(int $idCliente): ?string
+    private function obtenerFechaProgramada(int $idServicio): ?string
     {
         return DB::table('progvehiculos as programacion')
             ->join('solicitud_servicios as servicio', 'servicio.ID_SolSer', '=', 'programacion.FK_ProgServi')
-            ->where('servicio.FK_Cliente_Express', $idCliente)
+            ->where('servicio.ID_SolSer', $idServicio)
             ->where('servicio.SolSerDelete', 0)
             ->where('programacion.ProgVehDelete', 0)
             ->orderByDesc('programacion.ID_ProgVeh')
