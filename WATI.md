@@ -83,16 +83,22 @@ Body: { nombreSede, direccion?, localidad? }
 POST /api/v1/solicitud
 ```
 
-Endpoint unificado que maneja INSERT y UPDATE:
+Endpoint unificado que crea y actualiza solicitudes:
 
-**INSERT** (cuando llega `tipoResiduo`):
-- Genera un `idSolicitud` autoincremental
-- Crea registro en `solicitudes_express` con tipoResiduo, peso, precio, localidad, estado, idSede, idCliente, RequiereContrato
-- Calcula precio automaticamente segun el peso: Menos de 12 kg = $60.000, Menos de 20 kg = $80.000, etc.
-
-**UPDATE** (cuando NO llega `tipoResiduo`):
-- Actualiza todas las filas con el mismo `idSolicitud`
-- Campos actualizables: idCliente, idSede, localidad, estado, RequiereContrato, peso, precio
+- Al crear una solicitud sin `idSolicitud`, devuelve un `idSolicitud` definitivo.
+  Wati debe usar ese valor en todas las peticiones posteriores, no el `data.id`.
+  Cada peticion sin `idSolicitud` crea una solicitud nueva, aunque el cliente ya exista.
+- Al enviar `tipoResiduo` con ese identificador, agrega el residuo a la misma fila,
+  separado por comas. Si ya existe, no lo duplica. Si la lista supera los 100
+  caracteres, responde con error 422 y conserva los residuos anteriores.
+- Al enviar otros campos sin `tipoResiduo`, actualiza las filas del `idSolicitud`,
+  como antes. El peso enviado sigue determinando el precio.
+- Las solicitudes antiguas no se modifican automaticamente; las filas historicas
+  con un residuo por fila siguen siendo compatibles con la creacion del servicio.
+- Una solicitud provisional anterior al cambio recibe su identificador definitivo
+  al enviar el primer residuo; Wati debe guardar el `idSolicitud` de esa respuesta.
+  Si el identificador tambien corresponde a otra solicitud, se responde con error
+  409 para evitar actualizar la solicitud equivocada.
 
 ---
 
@@ -140,8 +146,10 @@ GET /api/v1/debug/wati-mensajes/{phone}
 ### 4.1 Iniciar verificacion
 ```
 POST /api/v1/verificar-pago
-Body: { numberPhone, monto?, diasMargen? }
+Body: { numberPhone, bsuid?, monto?, diasMargen?, idSolicitud? }
 ```
+Para programar el servicio despues de un pago valido, `idSolicitud` debe ser el
+valor definitivo devuelto al crear la solicitud.
 1. Limpia resultados anteriores del telefono
 2. Ejecuta `VerificarPagoWati` job que:
    - Busca el ultimo archivo (imagen/PDF) enviado por el usuario via `GET /api/v1/getMessages/{phone}`
@@ -162,6 +170,11 @@ GET /api/v1/resultado-pago/{phone}?idCliente=17&monto=80000
 1. Si no hay resultado aun: retorna `"Estamos verificando tu pago, espera unos segundos..."`
 2. Si hay resultado: guarda los comprobantes en `public/documentos/{idCliente}/{año}/{mes}/` (idempotente via marcador `.saved`)
 3. Retorna JSON con `ok`, `factura_valida`, `mensaje` (texto para mostrar al usuario en Wati) y, si el pago es válido y se envía `idCliente`, `fecha_programada` (`Y-m-d`). La fecha también se agrega a `mensaje`.
+4. La programacion usa el `idSolicitud` enviado al iniciar la verificacion y
+   comprueba que pertenezca a `idCliente` y tenga residuos. Consultar varias
+   veces el mismo resultado no crea servicios adicionales.
+5. Si un resultado anterior no contiene `idSolicitud`, se debe iniciar de nuevo
+   la verificacion con ese dato antes de programar.
 
 ### 4.3 Metodos de extraccion de datos
 
