@@ -238,7 +238,7 @@ line-height:normal'><b><span style='font-size:10.0pt;font-family:"Arial",sans-se
 </div>
 <div align=center>
 
-<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0 
+<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0
  style='width:100.0%;border-collapse:collapse;border:none'>
  <tr style='height:36.05pt'>
   <td width="100%" colspan=14 style='width:100.0%;border-top:none;border-left:
@@ -297,7 +297,7 @@ line-height:normal'><b><span style='font-size:10.0pt;font-family:"Arial",sans-se
  </tr>
 </table>
 
-<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0 
+<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0
 style='width:100.0%;border-collapse:collapse;border:none'>
  <tr width="100%" style='width:100.0%;height:19.4pt'>
   <td width="100%"     colspan=5 style='width:100.0%;border:solid windowtext 1.0pt;
@@ -308,13 +308,13 @@ style='width:100.0%;border-collapse:collapse;border:none'>
   </td>
  </tr>
 </table>
-<table  class=MsoNormalTable border=1 cellspacing=0 cellpadding=0 
+<table  class=MsoNormalTable border=1 cellspacing=0 cellpadding=0
  style='width:100.0%;border-collapse:collapse;border:none'>
  <tr style='height:36.05pt'>
   <td width="100%" colspan=14 style='width:100.0%;border-top:none;border-left:
   solid windowtext 1.0pt;border-bottom:none;border-right:solid windowtext 1.0pt;
   padding:0cm 1.4pt 0cm 1.4pt;height:36.05pt'>
-  <center> 
+  <center>
   <p class=MsoNormal style='margin-bottom:0cm;line-height:normal'><span
     style='font-size:8.0pt;font-family:"Arial",sans-serif'>{{$Observaciones->ObsMensaje}}</span></p>
   </center>
@@ -322,7 +322,7 @@ style='width:100.0%;border-collapse:collapse;border:none'>
  </tr>
 </table>
 
-<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0 
+<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0
 style='width:100.0%;border-collapse:collapse;border:none'>
  <tr width="100%"  style='width:100.0%;height:19.4pt'>
   <td width="100%" nowrap colspan=5 style='width:100.0%;border:solid windowtext 1.0pt;
@@ -439,7 +439,7 @@ style='width:100.0%;border-collapse:collapse;border:none'>
   </td>
  </tr>
 </table>
-<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0 
+<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0
 style='width:100.0%;border-collapse:collapse;border:none'>
  <tr width=100% style='height:19.5pt'>
   <td width="100%" colspan=14 style='width:100.0%;border:solid windowtext 1.0pt;
@@ -482,7 +482,7 @@ style='width:100.0%;border-collapse:collapse;border:none'>
   border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
   padding:0cm 1.4pt 0cm 1.4pt;height:22.8pt'>
   <p class=MsoNormal align=center style='margin-bottom:0cm;text-align:center;
-  line-height:normal'><b><span style='font-size:7.0pt;font-family:"Arial",sans-serif'>ESTADO 
+  line-height:normal'><b><span style='font-size:7.0pt;font-family:"Arial",sans-serif'>ESTADO
   FÍSICO</span></b></p>
   </td>
   <td width="7%" style='width:7.88%;border-top:none;border-left:none;
@@ -602,7 +602,7 @@ style='width:100.0%;border-collapse:collapse;border:none'>
   {{$Residuo->TratName}}
   </span></p>
   </td>
-  
+
   <td width="5%" style='width:5.26%;border-top:none;border-left:solid windowtext 1.0pt;
   border-bottom:solid windowtext 1.0pt;border-right:none;padding:0cm 1.4pt 0cm 1.4pt;
   height:22.8pt'>
@@ -636,7 +636,7 @@ style='width:100.0%;border-collapse:collapse;border:none'>
   <td width="6%" style='width:6.58%;border-top:none;border-left:none;
   border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
   padding:0cm 1.4pt 0cm 1.4pt;height:22.8pt'>
-  </td> 
+  </td>
   <td width="6%" style='width:6.56%;border-top:none;border-left:none;
   border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
   padding:0cm 1.4pt 0cm 1.4pt;height:22.8pt'>
@@ -671,7 +671,7 @@ style='width:100.0%;border-collapse:collapse;border:none'>
   <td width="15%" colspan=1 style='width:15.96%;border:solid windowtext 1.0pt;border-top:
   none;padding:0cm 1.4pt 0cm 1.4pt;height:22.8pt'>
   </td>
-</tr> 
+</tr>
 <tr width=100% style='height:19.5pt'>
   <td width="11%" style='width:11.78%;border:solid windowtext 1.0pt;
   border-top:none;padding:0cm 1.4pt 0cm 1.4pt;height:22.8pt'>
@@ -714,7 +714,7 @@ style='width:100.0%;border-collapse:collapse;border:none'>
   <td width="15%" colspan=1 style='width:15.96%;border:solid windowtext 1.0pt;border-top:
   none;padding:0cm 1.4pt 0cm 1.4pt;height:22.8pt'>
   </td>
-</tr> 
+</tr>
 <tr width=100% style='height:19.5pt' >
   <td width="11%" style='width:11.78%;border:solid windowtext 1.0pt;
   border-top:none;padding:0cm 1.4pt 0cm 1.4pt;height:22.8pt'>
@@ -757,9 +757,9 @@ style='width:100.0%;border-collapse:collapse;border:none'>
   <td width="15%" colspan=1 style='width:15.96%;border:solid windowtext 1.0pt;border-top:
   none;padding:0cm 1.4pt 0cm 1.4pt;height:22.8pt'>
   </td>
-</tr> 
+</tr>
 
-<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0 
+<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0
 style='width:100.0%;border-collapse:collapse;border:none'><br>
  <tr width="100%" style='width:100.0%;height:19.4pt'>
   <td width="100%" colspan=5 style='width:100.0%;border:solid windowtext 1.0pt;background:#D6DCE4;padding:0cm 1.4pt 0cm 1.4pt;height:19.4pt'>
@@ -770,7 +770,7 @@ style='width:100.0%;border-collapse:collapse;border:none'><br>
  </tr>
 </table>
 
-<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0 
+<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0
  style='width:100.0%;border-collapse:collapse;border:none'>
  <tr style='height:21.9pt'>
   <td width="100%" colspan=1 style='width:100.0%;border-top:none;border-left:
@@ -802,7 +802,7 @@ style='width:100.0%;border-collapse:collapse;border:none'><br>
  </tr>
 </table>
 
-<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0 
+<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0
 style='width:100.0%;border-collapse:collapse;border:none'>
 <tr width="100%" style='width:100.0%;height:19.4pt'>
   <td width="100%" colspan=5 style='width:100.0%;border:solid windowtext 1.0pt;
@@ -814,7 +814,7 @@ style='width:100.0%;border-collapse:collapse;border:none'>
  </tr>
 </table>
 
-<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0 
+<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0
  style='width:100.0%;border-collapse:collapse;border:none'>
  <tr style='height:21.9pt'>
   <td width="100%" colspan=14 style='width:100.0%;border-top:none;border-left:
@@ -837,7 +837,7 @@ style='width:100.0%;border-collapse:collapse;border:none'>
  </table>
 </table>
 
-  <table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0 
+  <table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0
   style='width:100.0%;border-collapse:collapse;border:none'>
   <tr>
   <td width="10%" nowrap colspan=3 style='width:10.78%;border:solid windowtext 1.0pt;background:#D6DCE4;padding:0cm 1.4pt 0cm 1.4pt;height:22.8pt'>
@@ -851,7 +851,7 @@ style='width:100.0%;border-collapse:collapse;border:none'>
   line-height:normal'><b><span style='font-size:10.0pt;font-family:"Arial",sans-serif;
   color:black'>TRANSPORTADO POR:</span></b></p>
   </td>
-  
+
   <td width="10%" nowrap colspan=3 style='width:10.78%;border:solid windowtext 1.0pt;background:#D6DCE4;padding:0cm 1.4pt 0cm 1.4pt;height:22.8pt'>
   <p class=MsoNormal align=center style='margin-bottom:0cm;text-align:center;
   line-height:normal'><b><span style='font-size:10.0pt;font-family:"Arial",sans-serif;
@@ -864,7 +864,7 @@ style='width:100.0%;border-collapse:collapse;border:none'>
   <p class=MsoNormal align=center style='margin-bottom:0cm;text-align:center;
   line-height:normal'><b><span style='font-size:10.0pt;font-family:"Arial",sans-serif'>FUNCIONARIO COMPAÑIA USUARIA</span></b></p>
   </td>
-  
+
   <td td width="10%" nowrap colspan=3 style='width:10.78%;border:solid windowtext 1.0pt;
   border-top:none;padding:0cm 1.4pt 0cm 1.4pt;height:22.8pt'>
   <p class=MsoNormal align=center style='margin-bottom:0cm;text-align:center;
@@ -890,7 +890,7 @@ style='width:100.0%;border-collapse:collapse;border:none'>
   <p class=MsoNormal align=left style='margin-bottom:0cm;text-align:left;
   line-height:normal'><b><span style='font-size:10.0pt;font-family:"Arial",sans-serif'>Cargo:</span></b></p><br>
   </td>
-  
+
   <td td width="10%" nowrap colspan=3 style='width:10.78%;border:solid windowtext 1.0pt;
   border-top:none;padding:0cm 1.4pt 0cm 1.4pt;height:22.8pt'>
   <p class=MsoNormal align=left style='margin-bottom:0cm;text-align:left;
@@ -926,7 +926,7 @@ style='width:100.0%;border-collapse:collapse;border:none'>
   <p class=MsoNormal align=left style='margin-bottom:0cm;text-align:left;
   line-height:normal'><b><span style='font-size:10.0pt;font-family:"Arial",sans-serif'>Tarjeta de emergencia: SI__  NO__</span></b></p><br>
   </td>
-  
+
   <td td width="10%" nowrap colspan=3 style='width:10.78%;border:solid windowtext 1.0pt;
   border-top:none;padding:0cm 1.4pt 0cm 1.4pt;height:22.8pt'><br>
   <p class=MsoNormal align=left style='margin-bottom:0cm;text-align:left;
@@ -944,7 +944,7 @@ style='width:100.0%;border-collapse:collapse;border:none'>
   line-height:normal'><b><span style='font-size:10.0pt;font-family:"Arial",sans-serif'>Número de manifiesto:</span></b></p>
 
   </td>
-  </tr>  
+  </tr>
 </table>
 
  </tr>

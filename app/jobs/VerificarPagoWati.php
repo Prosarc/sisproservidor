@@ -3,6 +3,7 @@
 namespace App\Jobs;
 
 use App\Services\WatiMediaService;
+use App\SolicitudExpress;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -33,6 +34,7 @@ class VerificarPagoWati implements ShouldQueue
         private string  $numberPhone,
         private ?string $monto,
         private int     $diasMargen = 0,
+        private ?int    $idSolicitud = null,
     ) {}
 
     /** BSUID de WhatsApp, p. ej. CO.1787416719197505 (contactos sin teléfono visible). */
@@ -96,6 +98,7 @@ class VerificarPagoWati implements ShouldQueue
             'ok'             => $facturaValida,
             'factura_valida' => $facturaValida,
             'comprobante'    => $rutaComprobante,
+            'idSolicitud'    => $this->idSolicitud,
             'datos'          => [
                 'valor'          => $valorExtraido,
                 'fecha'          => $fechaExtraida,
@@ -118,7 +121,16 @@ class VerificarPagoWati implements ShouldQueue
             'monto_valido'   => $montoValido,
             'prosarc_valido' => $prosarcValido,
             'ocr_texto'      => mb_substr(preg_replace('/\s+/u', ' ', $texto), 0, 300),
+            'idSolicitud'    => $this->idSolicitud,
         ]);
+
+        if ($facturaValida === true) {
+            $solicitud = SolicitudExpress::where('idSolicitud', $this->idSolicitud)->update(['estado' => 'Pagado']);
+            log::info('SolicitudExpress actualizada a Pagado', [
+                'idSolicitud' => $this->idSolicitud,
+                'registros_actualizados' => $solicitud,
+            ]);
+        }
     }
 
     /** Límite del plan gratuito de OCR.space (1 MB). */

@@ -3667,7 +3667,7 @@ public function changestatus(Request $request)
 				 ->select('clientes.CliNit', 'clientes.CliName', 'sedes.SedeAddress', 'municipios.MunName')
 				 ->where('clientes.ID_Cli', $SolicitudServicio->FK_SolSerCliente)
 				 ->first();
-	   $GenerResiduos = DB::table('solicitud_residuos')
+	        $GenerResiduos = DB::table('solicitud_residuos')
                  ->distinct()
                  ->join('residuos_geners', 'residuos_geners.ID_SGenerRes', '=', 'solicitud_residuos.FK_SolResRg')
                  ->join('gener_sedes', 'gener_sedes.ID_GSede', '=', 'residuos_geners.FK_SGener')
@@ -3922,6 +3922,8 @@ public function changestatus(Request $request)
 				 ->where('solicitud_residuos.FK_SolResSolSer', $SolicitudServicio->ID_SolSer)
 				 ->groupBy('gener_sedes.ID_GSede', 'residuos_geners.FK_SGener')
 				 ->get();
+
+                //return  $GenerResiduos;
 
 			 $Residuosoriginal = DB::table('solicitud_residuos')
 				 ->join('residuos_geners', 'residuos_geners.ID_SGenerRes', '=', 'solicitud_residuos.FK_SolResRg')
@@ -4342,10 +4344,15 @@ public function changestatus(Request $request)
 			->join('solicitud_servicios', 'solicitud_servicios.ID_SolSer', '=', 'firmas_servicio.FK_SolSer')
 			->join('clientes', 'clientes.ID_Cli', '=', 'solicitud_servicios.FK_SolSerCliente')
 			->join('generadors' , 'generadors.ID_Gener', '=', 'firmas_servicio.FK_Gener')
-			->where('firmas_servicio.SlugFirmas', $id)
+			//->where('firmas_servicio.SlugFirmas', $id)
+            ->where('firmas_servicio.FK_SGener', $id)
 			->where('solicitud_servicios.SolSerSlug',$slug )
 			->select('firmas_servicio.*', 'clientes.CliName', 'generadors.*')
 			->first();
+
+        log::info('RM wordtemplate firma inicial LINA', [ 'firmas' => $firmas ]);
+
+        //return $firmas;
 
 		// Si la fila por slug no tiene firma aún, intentar usar la fila del mismo servicio
 		// que sí tenga firma (evita "Sin firma registrada" por desalineaciones puntuales).
@@ -4462,6 +4469,8 @@ public function changestatus(Request $request)
 				->select('*')
 				->first();
 			//return $Programaciones;
+
+            $nombreConductor = $Programaciones->ProgVehConductor ?? 'No asignado';
 
 			// Precintos: usar de Programaciones cuando haya vehículo asignado
 			if (!$Programaciones) {
@@ -4637,39 +4646,39 @@ public function changestatus(Request $request)
 		}
 
 	//Generación de PDF
-$pdf = null;
-try {
-if (empty($Residuos) || $Residuos->isEmpty()) {
-throw new \Exception('No hay residuos para generar el PDF del RM');
-}
+            $pdf = null;
+            try {
+            if (empty($Residuos) || $Residuos->isEmpty()) {
+            throw new \Exception('No hay residuos para generar el PDF del RM');
+            }
 
-$pdf = PDF::setPaper('letter', 'portrait')->loadView('solicitud-serv.rmtemplate', compact(['SolicitudServicio','Residuos', 'GenerResiduos', 'Cliente',  'SolSerConductor',  'Programaciones',  'totales', 'tratamientos', 'PublicRespels', 'precintosString', 'firmas', 'user', 'nombreConductor']));
-$nombre = $firmas->SlugFirmas . '.pdf';
-$path = 'RecibosdeMaterial/' . sprintf("%0s", $nombre);
-Storage::disk('public')->makeDirectory('RecibosdeMaterial');
-Storage::disk('public')->put($path, $pdf->output());
-} catch (\Throwable $e) {
-Log::error('Error generando PDF RM', [
-'servicio_id' => $SolicitudServicio->ID_SolSer ?? null,
-'firmas_id' => $firmas->ID_Firmas ?? null,
-'error' => $e->getMessage(),
-'trace' => $e->getTraceAsString(),
-'residuos_count' => $Residuos->count() ?? 0,
-'gener_residuos_count' => $GenerResiduos->count() ?? 0
-]);
+            $pdf = PDF::setPaper('letter', 'portrait')->loadView('solicitud-serv.rmtemplateplanta', compact(['SolicitudServicio','Residuos', 'GenerResiduos', 'Cliente',  'SolSerConductor',  'Programaciones',  'totales', 'tratamientos', 'PublicRespels', 'precintosString', 'firmas', 'user', 'nombreConductor']));
+            $nombre = $firmas->SlugFirmas . '.pdf';
+            $path = 'RecibosdeMaterial/' . sprintf("%0s", $nombre);
+            Storage::disk('public')->makeDirectory('RecibosdeMaterial');
+            Storage::disk('public')->put($path, $pdf->output());
+            } catch (\Throwable $e) {
+            Log::error('Error generando PDF RM', [
+            'servicio_id' => $SolicitudServicio->ID_SolSer ?? null,
+            'firmas_id' => $firmas->ID_Firmas ?? null,
+            'error' => $e->getMessage(),
+            'trace' => $e->getTraceAsString(),
+            'residuos_count' => $Residuos->count() ?? 0,
+            'gener_residuos_count' => $GenerResiduos->count() ?? 0
+            ]);
 
-$pdf = PDF::loadHTML('<html><body style="font-family: Arial, sans-serif; padding: 30px;">'
-. '<h1 style="color:#333;">Vista previa no disponible</h1>'
-. '<p>Ocurrió un error al generar el recibo de material.</p>'
-. '<p><strong>Servicio:</strong> ' . ($SolicitudServicio->ID_SolSer ?? 'N/A') . '</p>'
-. '<p><strong>Detalle:</strong> ' . e($e->getMessage()) . '</p>'
-. '</body></html>');
-}
+            $pdf = PDF::loadHTML('<html><body style="font-family: Arial, sans-serif; padding: 30px;">'
+            . '<h1 style="color:#333;">Vista previa no disponible</h1>'
+            . '<p>Ocurrió un error al generar el recibo de material.</p>'
+            . '<p><strong>Servicio:</strong> ' . ($SolicitudServicio->ID_SolSer ?? 'N/A') . '</p>'
+            . '<p><strong>Detalle:</strong> ' . e($e->getMessage()) . '</p>'
+            . '</body></html>');
+            }
 
-return response($pdf->output(), 200, [
-'Content-Type' => 'application/pdf',
-'Content-Disposition' => 'inline; filename="Recibo_Material_' . $SolicitudServicio->ID_SolSer . '.pdf"'
-]);
+            return response($pdf->output(), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="Recibo_Material_' . $SolicitudServicio->ID_SolSer . '.pdf"'
+            ]);
 		//return view ('solicitud-serv.rmtemplate', compact('SolicitudServicio','Residuos', 'GenerResiduos', 'Cliente',  'SolSerConductor',  'Programaciones', 'totales', 'tratamientos', 'PublicRespels', 'precintosString', 'firmas'));
 
 		} else {
@@ -4687,13 +4696,16 @@ return response($pdf->output(), 200, [
 
 		// Nombre del conductor para firma simulada en PDF (RM regular): priorizar programación de servicios
 		$nombreConductor = 'No asignado';
+        log::info('nombre conductor 1: ',   ['nombreConductor' => $nombreConductor]);
 		if ($Programaciones) {
 			if (!empty($Programaciones->ProgVehNameConductorEXT)) {
 				$nombreConductor = trim($Programaciones->ProgVehNameConductorEXT);
+                log::info('nombre conductor 2: ',   ['nombreConductor' => $nombreConductor]);
 			} elseif (!empty($Programaciones->FK_ProgConductor)) {
 				$pers = Personal::find($Programaciones->FK_ProgConductor);
 				if ($pers) {
 					$nombreConductor = trim(($pers->PersFirstName ?? '') . ' ' . ($pers->PersLastName ?? ''));
+                    log::info('nombre conductor 3: ',   ['nombreConductor' => $nombreConductor]);
 				}
 			}
 		}
@@ -4701,9 +4713,12 @@ return response($pdf->output(), 200, [
 			$pers = Personal::find($SolicitudServicio->SolSerConductor);
 			if ($pers) {
 				$nombreConductor = trim(($pers->PersFirstName ?? '') . ' ' . ($pers->PersLastName ?? ''));
-			}
+
+                log::info('nombre conductor 4: ',   ['nombreConductor' => $nombreConductor]);
+            }
 		} elseif ($nombreConductor === 'No asignado' && !empty($SolicitudServicio->SolSerConductor)) {
 			$nombreConductor = trim((string) $SolicitudServicio->SolSerConductor);
+            log::info('nombre conductor 5: ',   ['nombreConductor' => $nombreConductor]);
 		}
 
 		// Precintos: usar de Programación cuando exista y tenga precintos (recolección)
@@ -4848,7 +4863,7 @@ return response($pdf->output(), 200, [
 		$rms = SolicitudServicio::where('SolSerSlug', $SolicitudServicio->SolSerSlug)->first('SolSerRMs');
 		$SolicitudServicio->SolSerRMs = $rms->SolSerRMs;
 
-		// return $Residuos;
+		//return $Residuos;
 
 		foreach ($Residuos as $residuo => $value) {
 			$requerimientos = Requerimiento::with(['pretratamientosSelected'])
@@ -5009,7 +5024,8 @@ return response($pdf->output(), 200, [
 			->join('solicitud_servicios', 'solicitud_servicios.ID_SolSer', '=', 'firmas_servicio.FK_SolSer')
 			->join('clientes', 'clientes.ID_Cli', '=', 'solicitud_servicios.FK_SolSerCliente')
 			->join('generadors' , 'generadors.ID_Gener', '=', 'firmas_servicio.FK_Gener')
-			->where('firmas_servicio.SlugFirmas', $id)
+			//->where('firmas_servicio.SlugFirmas', $id)
+            ->where('firmas_servicio.FK_SGener', $id)
 			->where('solicitud_servicios.SolSerSlug',$slug )
 			->select('firmas_servicio.*', 'clientes.CliName', 'generadors.*')
 			->first();
@@ -5034,7 +5050,7 @@ return response($pdf->output(), 200, [
 			}
 		}
 
-		Log::info('RM wordtemplate firma seleccionada', [
+		Log::info('RM wordtemplate firma seleccionada -lina', [
 			'slug_firmas_url' => $id,
 			'slug_servicio' => $slug,
 			'id_firmas' => $firmas->ID_Firmas ?? null,
@@ -5087,6 +5103,13 @@ return response($pdf->output(), 200, [
 				->where('SolSerSlug', $slug)
 				->first();
 
+            log::warning('No se encontró firma para el servicio - lina', [
+                'slug_servicio' => $slug,
+                'fk_sgener' => $id,
+                'solicitud_encontrada' => $solicitud ? true : false,
+                'solicitud_id' => $solicitud->ID_SolSer ?? null,
+            ]);
+
 			if (!$solicitud) {
 				abort(404, 'No se encontró la solicitud de servicio con el slug proporcionado.');
 			}
@@ -5095,6 +5118,11 @@ return response($pdf->output(), 200, [
 			$firmasExistentes = DB::table('firmas_servicio')
 				->where('FK_SolSer', $solicitud->ID_SolSer)
 				->get();
+
+                log::warning('Firmas existentes para la solicitud - LINA', [
+                    'solicitud_id' => $solicitud->ID_SolSer,
+                    'firmas_count' => $firmasExistentes->count(),
+                ]);
 
 			if ($firmasExistentes->isEmpty()) {
 				abort(404, 'No se encontró ningún registro de firmas para esta solicitud de servicio. Es posible que falte crear el registro en la tabla firmas_servicio.');
@@ -5115,11 +5143,19 @@ return response($pdf->output(), 200, [
 			->select('solicitud_servicios.*','personals.PersFirstName','personals.PersLastName', 'personals.PersEmail', 'personals.PersCellphone', 'cargos.CargName')
 			->where('solicitud_servicios.ID_SolSer', $firmas->FK_SolSer)
 			->first();
+        //return $SolicitudServicio;
 		//return $SolicitudServicio;
 
 		if (!$SolicitudServicio) {
 			abort(404);
 		}
+
+        Log::info('SolicitudServicio encontrada - lina', [
+            'ID_SolSer' => $SolicitudServicio->ID_SolSer,
+            'SolSerSlug' => $SolicitudServicio->SolSerSlug,
+            'FK_SolSerCliente' => $SolicitudServicio->FK_SolSerCliente,
+            'SolSerTypeCollect' => $SolicitudServicio->SolSerTypeCollect,
+        ]);
 
 		if($SolicitudServicio->SolSerTypeCollect === Null){
 
@@ -5134,6 +5170,7 @@ return response($pdf->output(), 200, [
 				->where('ProgVehDelete', 0)
 				->select('*')
 				->first();
+                log::info('PROGRAMACIONES ENCONTRADAS - LINA: ', (array) $Programaciones);
 			//return $Programaciones;
 
 			// Precintos: usar de Programaciones cuando haya vehículo asignado
@@ -5341,23 +5378,28 @@ return response($pdf->output(), 200, [
 
 		// Nombre del conductor para firma simulada en PDF (RM regular): priorizar programación de servicios
 		$nombreConductor = 'No asignado';
+        log::info('Nombre conductor - 6 ' . $nombreConductor);
 		if ($Programaciones) {
 			if (!empty($Programaciones->ProgVehNameConductorEXT)) {
 				$nombreConductor = trim($Programaciones->ProgVehNameConductorEXT);
+                log::info('Nombre conductor - 7 ' . $nombreConductor);
 			} elseif (!empty($Programaciones->FK_ProgConductor)) {
 				$pers = Personal::find($Programaciones->FK_ProgConductor);
 				if ($pers) {
 					$nombreConductor = trim(($pers->PersFirstName ?? '') . ' ' . ($pers->PersLastName ?? ''));
-				}
+                    log::info('Nombre conductor - 8 ' . $nombreConductor);
+                }
 			}
 		}
 		if ($nombreConductor === 'No asignado' && $SolicitudServicio->SolSerTipo == 'Interno' && is_numeric($SolicitudServicio->SolSerConductor)) {
 			$pers = Personal::find($SolicitudServicio->SolSerConductor);
 			if ($pers) {
 				$nombreConductor = trim(($pers->PersFirstName ?? '') . ' ' . ($pers->PersLastName ?? ''));
-			}
+			log::info('Nombre conductor - 9 ' . $nombreConductor);
+                }
 		} elseif ($nombreConductor === 'No asignado' && !empty($SolicitudServicio->SolSerConductor)) {
 			$nombreConductor = trim((string) $SolicitudServicio->SolSerConductor);
+            log::info('Nombre conductor - 10 ' . $nombreConductor);
 		}
 
 		// Precintos: usar de Programación cuando exista y tenga precintos (recolección)

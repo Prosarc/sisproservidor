@@ -1,6 +1,6 @@
 <div class="col-md-12" style="border-top:#00a65a solid 3px; padding-top: 20px; margin-top: 20px;">
 	<table id="SolserGenerTable" class="table table-compact table-bordered table-striped">
-		@php 
+		@php
 			// $TotalEnv = 0;
 			// $TotalRec = 0;
 			// $TotalCons = 0;
@@ -10,12 +10,12 @@
 			<tr>
 				<th>{{__('adminlte::message.solserrespel')}}</th>
 				<th>Corriente</th>
-				<th>{{__('adminlte::message.solserembaja')}}</th> 
+				<th>{{__('adminlte::message.solserembaja')}}</th>
 				@if(in_array(Auth::user()->UsRol, Permisos::COMERCIAL)||in_array(Auth::user()->UsRol2, Permisos::COMERCIAL))
 					<th>Tarifa</th>
 				@endif
 				<th>{{__('adminlte::message.solsercantidad')}} <br> {{__('adminlte::message.solsercanticonsi')}}</th>
-				<th>{{__('adminlte::message.solsercantidad')}} <br> {{__('adminlte::message.solsercantitrat')}}</th>		
+				<th>{{__('adminlte::message.solsercantidad')}} <br> {{__('adminlte::message.solsercantitrat')}}</th>
 			</tr>
 		</thead>
 		<tbody>
@@ -48,7 +48,7 @@
 						 Pesos
 					</td>
 				@endif
-			
+
 				<td style="text-align: center;">
 					@if($Residuo->SolResTypeUnidad == 'Litros' || $Residuo->SolResTypeUnidad == 'Unidad')
 						{{$Residuo->SolResCantiUnidadConciliada === null ? 'N/A' : $Residuo->SolResCantiUnidadConciliada }}

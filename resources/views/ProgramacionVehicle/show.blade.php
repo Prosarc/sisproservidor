@@ -87,8 +87,8 @@
 								</div>
 							</div>
 							{{-- <div class="col-md-12 border-gray">
-								
-								
+
+
 							</div> --}}
 							<div class="col-md-12 border-gray">
 								<div class="col-md-4">
@@ -100,7 +100,7 @@
 									<a>{{$SolicitudServicio->PersCellphone}}</a>
 								</div>
 								<div class="col-md-4">
-									<button type="button" class="btn btn-box-tool boton" style="color: black; float: right;" data-toggle="collapse" data-target=".Transportadora" onclick="AnimationMenusForm('.Transportadora')" title="Reducir/Ampliar"><i class="fa fa-plus"></i></button>	
+									<button type="button" class="btn btn-box-tool boton" style="color: black; float: right;" data-toggle="collapse" data-target=".Transportadora" onclick="AnimationMenusForm('.Transportadora')" title="Reducir/Ampliar"><i class="fa fa-plus"></i></button>
 								</div>
 							</div>
 							<div class="col-md-12 border-gray collapse Transportadora">
@@ -116,7 +116,7 @@
 									<label>{{ __('adminlte::message.solsertransaddress') }}:</label><br>
 									<a href="#" class="textpopover popover-left" title="{{ __('adminlte::message.solsertransaddress') }}" data-toggle="popover" data-trigger="focus" data-html="true" data-placement="bottom" data-content="<p class='textolargo'>{{$SolicitudServicio->SolSerAdressTrans}}</p>">{{$SolicitudServicio->SolSerAdressTrans}}</a>
 								</div>
-								
+
 							</div>
 							<div class="col-md-12 border-gray collapse Transportadora">
 								<div class="col-md-4">
@@ -161,9 +161,9 @@
 									@endif
 								</div>
 							</div>
-							
-							
-							
+
+
+
 							<div class="col-md-12" style="margin: 10px 0;">
 								<center>
 									<label>Requerimientos de la solicitud</label>
@@ -214,7 +214,7 @@
 							</div>
 							<div class="col-md-12" style="border-top:#00a65a solid 3px; padding-top: 20px; margin-top: 20px;">
 								<table id="SolserGenerTable" class="table table-compact table-bordered table-striped">
-									@php 
+									@php
 										// $TotalEnv = 0;
 										// $TotalRec = 0;
 										// $TotalCons = 0;
@@ -227,11 +227,11 @@
 											<th>Clasificaci??n <br>4741</th>
 											<th>Estado F??sico</th>
 											<th>Peligrosidad</th>
-											<th>{{__('adminlte::message.solserembaja')}}</th> 
+											<th>{{__('adminlte::message.solserembaja')}}</th>
 											<th>{{__('adminlte::message.gener')}}</th>
 											<th>{{__('adminlte::message.address')}}</th>
 											<th>{{__('adminlte::message.solsercantidad')}} <br> {{__('adminlte::message.solsercantienv')}}</th>
-											
+
 										</tr>
 									</thead>
 									<tbody>
@@ -244,14 +244,14 @@
 													// $TotalCons = $Residuo->SolResKgConciliado+$TotalCons;
 													// $TotalTrat = $Residuo->SolResKgTratado+$TotalTrat;
 													switch ($Residuo->SolResTypeUnidad) {
-														case 'Unidad':
-															$TypeUnidad = 'Unidades';
+														case 'kilogramos':
+															$TypeUnidad = 'Kilogramos';
 															break;
 														case 'Litros':
 															$TypeUnidad = 'Litros';
 															break;
 														default:
-															$TypeUnidad = 'Kilogramos';
+															$TypeUnidad = 'Unidades';
 															break;
 													}
 												@endphp
@@ -279,7 +279,7 @@
 												<td>{{$GenerResiduo->GenerName.' ('.$GenerResiduo->GSedeName.')'}}</td>
 												<td>{{$GenerResiduo->GSedeAddress}} - Municipio:{{ $GenerResiduo->MunName ?? 'N/A' }}</td>
 												<td style="text-align: center;">{{$Residuo->SolResKgEnviado}} Kilogramos</td>
-												
+
 											</tr>
 											@endif
 										@endforeach
@@ -339,7 +339,7 @@
 																	</div>
 																</div>
 															</div>
-														@endforeach 
+														@endforeach
 													</div><br><br><br>
 												</div>
 												<div class="modal-footer">

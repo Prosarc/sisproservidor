@@ -18,7 +18,7 @@ RM N° {{--{{$SolicitudServicio->ID_SolSer}}--}}
         <div>
             <p style="text-align: center; font-family: , serif; font-size: 24px; font-weight: bold; color: #333;">Información del cliente</p>
         </div>
-        
+
         <div class="container-fluid spark-screen">
             <table class=MsoTable15Grid2Accent3 border=1 cellspacing=0 cellpadding=0
             style='width:100.0%;border-collapse:collapse;border:none'>
@@ -142,10 +142,10 @@ RM N° {{--{{$SolicitudServicio->ID_SolSer}}--}}
         </div>
     </main>
     @foreach($GenerResiduos as $generadores)
-            <main style="border:solid windowtext 1.0pt; padding:30px;"> 
+            <main style="border:solid windowtext 1.0pt; padding:30px;">
                 <div>
                     <p style="text-align: center; font-family: , serif; font-size: 24px; font-weight: bold; color: #333;">Información de recolección por generadores</p>
-                    <a href="/serviciosexpress/{{$SolicitudServicio->SolSerSlug}}/add-respel" class="btn btn-primary pull-right"><i class="fas fa-plus"></i><b> Añadir Residuo</b></a>                    
+                    <a href="/serviciosexpress/{{$SolicitudServicio->SolSerSlug}}/add-respel" class="btn btn-primary pull-right"><i class="fas fa-plus"></i><b> Añadir Residuo</b></a>
                 </div>
                 <br>
                 <br>
@@ -216,7 +216,7 @@ RM N° {{--{{$SolicitudServicio->ID_SolSer}}--}}
                     </tr>
                     </table>
                     <table id="SolserGenerTable" class="table table-bordered">
-                            @php 
+                            @php
                                 // $TotalEnv = 0;
                                 // $TotalRec = 0;
                                 // $TotalCons = 0;
@@ -227,7 +227,7 @@ RM N° {{--{{$SolicitudServicio->ID_SolSer}}--}}
                                     <th>{{__('adminlte::message.solserrespel')}}</th>
                                     <th>Tratamiento</th>
                                     <th>Corriente</th>
-                                    <th>Embalaje</th> 
+                                    <th>Embalaje</th>
 									<th>Cantidad <br> Embalaje</th>
                                     <th>Cantidad <br> Declarada</th>
                                     <th>Cantidad <br> Conciliada</th>
@@ -254,7 +254,7 @@ RM N° {{--{{$SolicitudServicio->ID_SolSer}}--}}
                                                     break;
                                             }
                                         @endphp
-                                    <tr>    
+                                    <tr>
                                         <td><a title="Ver Residuo" href="/respels/{{$Residuo->RespelSlug}}" target="_blank" {{(in_array(Auth::user()->UsRol, Permisos::AREALOGISTICA))&&($Residuo->RespelStatus != "Revisado") ? 'style=color:red;' : ""}} >
                                             <i class="fas fa-external-link-alt"></i>
                                             </a>
@@ -275,7 +275,7 @@ RM N° {{--{{$SolicitudServicio->ID_SolSer}}--}}
                                             @else
                                                 <td class="text-center">N/D</td>
                                             @endif
-                                        @endif	
+                                        @endif
                                         @endforeach
                                         <td>{{$Residuo->SolResEmbalaje}}</td>
                                         <td style="text-align: center;">@if(in_array(Auth::user()->UsRol, Permisos::SolSer1) || in_array(Auth::user()->UsRol2, Permisos::SolSer1))
@@ -292,7 +292,7 @@ RM N° {{--{{$SolicitudServicio->ID_SolSer}}--}}
                                                     @if($Residuo->SolResTypeUnidad == 'Litros' || $Residuo->SolResTypeUnidad == 'Unidad')
 													<a onclick="addkg(`{{$Residuo->SolResSlug}}`, `{{$Residuo->SolResCantiUnidadRecibida}}`, `{{$Residuo->SolResCantiUnidadConciliada}}`, `{{$TypeUnidad}}`, `{{$Residuo->SolResKgRecibido == 0 ? '' : number_format($Residuo->SolResKgRecibido, $decimals = 2, $dec_point = ',', $thousands_sep = '.')}}`, null, `{!!json_encode($Residuo->SolResRM2, JSON_NUMERIC_CHECK)!!}`)">
                                                     @else
-													<a onclick="addkg(`{{$Residuo->SolResSlug}}`, `{{$Residuo->SolResCantiUnidadRecibida}}`, `{{$Residuo->SolResCantiUnidadConciliada}}`, `{{$TypeUnidad}}`, `{{$Residuo->SolResKgRecibido == 0 ? '' : number_format($Residuo->SolResKgRecibido, $decimals = 2, $dec_point = ',', $thousands_sep = '.')}}`, null, `{!!json_encode($Residuo->SolResRM2, JSON_NUMERIC_CHECK)!!}`)"> 
+													<a onclick="addkg(`{{$Residuo->SolResSlug}}`, `{{$Residuo->SolResCantiUnidadRecibida}}`, `{{$Residuo->SolResCantiUnidadConciliada}}`, `{{$TypeUnidad}}`, `{{$Residuo->SolResKgRecibido == 0 ? '' : number_format($Residuo->SolResKgRecibido, $decimals = 2, $dec_point = ',', $thousands_sep = '.')}}`, null, `{!!json_encode($Residuo->SolResRM2, JSON_NUMERIC_CHECK)!!}`)">
                                                     @endif
                                                 @else
                                                     <a style="color: black">
@@ -322,7 +322,7 @@ RM N° {{--{{$SolicitudServicio->ID_SolSer}}--}}
                         <a target="_blank" href="{{ route('serviceexpress.wordtemplate', ['id' => $generadores->FK_SGener, 'slug' => $SolicitudServicio->SolSerSlug]) }}" class="btn btn-primary pull-right" style="margin-right: 1em"> <i class="fas fa-file-word"></i> <b>Recibo Material</b></a>
 					</td>
                         <br>
-                        <br>   
+                        <br>
                         <div id="addkgmodal"></div>
                         <div id="ModalStatusFirmaCliente"></div>
                         <div id="ModalStatusFirmaConductor"></div>
@@ -338,8 +338,8 @@ RM N° {{--{{$SolicitudServicio->ID_SolSer}}--}}
 		</div>
 		<div id="ModalStatus"></div>
         <div id="ModalStatusPDA"></div>
-        
-</div>        
+
+</div>
 @endsection
 
 <script>
@@ -375,7 +375,7 @@ RM N° {{--{{$SolicitudServicio->ID_SolSer}}--}}
 		`;
 		$('#modalEditEmbalaje').modal();
 		$('#FormEmbalaje').validator('update');
-		$('#FormEmbalaje').validator('validate');		
+		$('#FormEmbalaje').validator('validate');
 	}
 </script>
 
@@ -435,23 +435,23 @@ RM N° {{--{{$SolicitudServicio->ID_SolSer}}--}}
                                             <small class="help-block with-errors">*</small>
                                             <input type="number" step=".01" class="form-control numberKg" id="SolResKgRecibido" name="SolResKg" maxlength="5" value="`+cantidadKG+`" required>
                                         </div>
-                                        <div class="form-group col-md-12">	
+                                        <div class="form-group col-md-12">
                                              `+(tipo != 'Kilogramos' ? '<label for="SolResCantiUnidadRecibida">Cantidad Conciliada '+tipo+'</label><small class="help-block with-errors">*</small><input type="number" step=".1" min="0" class="form-control numberKg" id="SolResCantiUnidadRecibida" name="SolResCantiUnidadRecibida" maxlength="5" value="'+cantidad+'" required>' : '')+`
                                         </div>
                                             @break
                                         @case('No Conciliado')
                                         @case('Completado')
-                                        <div class="form-group col-md-12">	
+                                        <div class="form-group col-md-12">
                                             <label for="SolResKgConciliado">Cantidad Conciliada (kg)</label><small class="help-block with-errors">*</small><input type="number" step=".01" min="0" class="form-control" id="SolResKgConciliado" name="SolResKg" maxlength="5" value="`+cantidadKG+`" required>
                                         </div>
-                                        <div class="form-group col-md-12">	
+                                        <div class="form-group col-md-12">
                                                 `+(tipo != 'Kilogramos' ? '<label for="SolResCantiUnidadConciliada">Cantidad Conciliada '+tipo+' </label><small class="help-block with-errors">*</small><input type="number" step=".1" min="0" class="form-control" id="SolResCantiUnidadConciliada" name="SolResCantiUnidadConciliada" maxlength="5" value="'+cantidad+'" required>' : '')+`
                                         </div>
                                             @break
                                         @case('Conciliado')
                                         @case('Certificacion')
                                         @case('Facturado')
-                                        <div class="form-group col-md-12">	
+                                        <div class="form-group col-md-12">
                                             <label for="SolResKgTratado">Cantidad Tratada (kg)</label>
                                             <small class="help-block with-errors">*</small>
                                             <div class="input-group">
@@ -462,7 +462,7 @@ RM N° {{--{{$SolicitudServicio->ID_SolSer}}--}}
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="form-group col-md-12">	
+                                        <div class="form-group col-md-12">
                                             `+(tipo != 'Kilogramos' ? '<label for="SolResCantiUnidadTratada">Cantidad Tratada '+tipo+' </label><small class="help-block with-errors">*</small><input type="number" step=".1" min="0" class="form-control" id="SolResCantiUnidadTratada" name="SolResCantiUnidadTratada" maxlength="5" max="'+cantidadmax+'" value="'+cantidad+'" required>' : '')+`
                                         </div>
                                             @break
@@ -504,7 +504,7 @@ RM N° {{--{{$SolicitudServicio->ID_SolSer}}--}}
         SelectsMultiple();
         $('#FormKg').validator('update');
     };
-	
+
 
     function ModalStatusFirmaCliente(slug, FK_SGener){
 		$('#ModalStatusFirmaCliente').empty();
@@ -548,15 +548,15 @@ RM N° {{--{{$SolicitudServicio->ID_SolSer}}--}}
 								<input type="text" name="solserslug" value="`+slug+`" style="display: none;">
 								<br>
 								<div class="form-group col-md-12">
-									<label  color: black; text-align: left;" data-placement="auto" data-trigger="hover" data-html="true" data-toggle="popover" title="<b>Observación</b>" data-content="Describa la observación del servicio"><i style="font-size: 1.8rem; color: Dodgerblue;" class="fas fa-info-circle fa-2x fa-spin"></i>Observación</label>					
+									<label  color: black; text-align: left;" data-placement="auto" data-trigger="hover" data-html="true" data-toggle="popover" title="<b>Observación</b>" data-content="Describa la observación del servicio"><i style="font-size: 1.8rem; color: Dodgerblue;" class="fas fa-info-circle fa-2x fa-spin"></i>Observación</label>
 									<textarea id="Observacion" rows ="1" style="resize: vertical;" maxlength="4000" class="form-control col-xs-12" name="Observacion"></textarea>
 								</div>
 								<div class="form-group col-md-12">
-									<label  color: black; text-align: left;" data-placement="auto" data-trigger="hover" data-html="true" data-toggle="popover" title="<b>Funcionario</b>" data-content="Ingrese el nombre de la persona que entrega los residuos"><i style="font-size: 1.8rem; color: Dodgerblue;" class="fas fa-info-circle fa-2x fa-spin"></i>Nombre del Funcionario</label>					
+									<label  color: black; text-align: left;" data-placement="auto" data-trigger="hover" data-html="true" data-toggle="popover" title="<b>Funcionario</b>" data-content="Ingrese el nombre de la persona que entrega los residuos"><i style="font-size: 1.8rem; color: Dodgerblue;" class="fas fa-info-circle fa-2x fa-spin"></i>Nombre del Funcionario</label>
 									<textarea id="NombreFuncionario" rows ="1" style="resize: vertical;" maxlength="4000" class="form-control col-xs-12" name="NombreFuncionario"></textarea>
 								</div>
 								<div class="form-group col-md-12">
-									<label  color: black; text-align: left;" data-placement="auto" data-trigger="hover" data-html="true" data-toggle="popover" title="<b>Documento</b>" data-content="Ingrese el numero de documento de la persona que entrega los residuos"><i style="font-size: 1.8rem; color: Dodgerblue;" class="fas fa-info-circle fa-2x fa-spin"></i>Numero de documento</label>					
+									<label  color: black; text-align: left;" data-placement="auto" data-trigger="hover" data-html="true" data-toggle="popover" title="<b>Documento</b>" data-content="Ingrese el numero de documento de la persona que entrega los residuos"><i style="font-size: 1.8rem; color: Dodgerblue;" class="fas fa-info-circle fa-2x fa-spin"></i>Numero de documento</label>
 									<textarea id="CedulaFuncionario" rows ="1" style="resize: vertical;" maxlength="4000" class="form-control col-xs-12" name="CedulaFuncionario"></textarea>
 								</div>
 							</div>
@@ -698,7 +698,7 @@ RM N° {{--{{$SolicitudServicio->ID_SolSer}}--}}
 		$('#myModal').modal();
 	}
 
-    
+
     function ModalStatusFirmaConductor(slug, FK_SGener){
 		$('#ModalStatusFirmaConductor').empty();
 		$('#ModalStatusFirmaConductor').append(`
@@ -1071,7 +1071,7 @@ RM N° {{--{{$SolicitudServicio->ID_SolSer}}--}}
 								<input type="submit" id="Cambiar`+slug+`" style="display: none;">
 								<input type="text" name="solserslug" value="`+slug+`" style="display: none;">
 								<input type="text" name="solserstatus" value="`+status+`" style="display: none;">
-							</div> 
+							</div>
 							<div class="modal-footer">
 								<button type="button" class="btn btn-warning pull-left" data-dismiss="modal">Cancelar</button>
 								<label for="Cambiar`+slug+`" class='btn btn-success'>Enviar</label>
@@ -1097,14 +1097,14 @@ RM N° {{--{{$SolicitudServicio->ID_SolSer}}--}}
 	// **NUEVO FLUJO**: Detectar clic en "Recibo Material" para habilitar botón "Conciliado"
 	document.addEventListener('DOMContentLoaded', function() {
 		console.log('Configurando listener para "Recibo Material"');
-		
-		// Buscar todos los enlaces de "Recibo Material" 
+
+		// Buscar todos los enlaces de "Recibo Material"
 		const reciboMaterialLinks = document.querySelectorAll('a[href*="wordtemplate"]');
-		
+
 		reciboMaterialLinks.forEach(function(link) {
 			link.addEventListener('click', function(e) {
 				console.log('¡Usuario hizo clic en "Recibo Material"!');
-				
+
 				// Mostrar notificación inmediata
 				if (typeof Swal !== 'undefined') {
 					Swal.fire({
@@ -1114,7 +1114,7 @@ RM N° {{--{{$SolicitudServicio->ID_SolSer}}--}}
 						timer: 2000,
 						showConfirmButton: false
 					});
-					
+
 					// Después de 2.5 segundos, habilitar el botón "Conciliado"
 					setTimeout(function() {
 						habilitarBotonConciliado();
@@ -1128,7 +1128,7 @@ RM N° {{--{{$SolicitudServicio->ID_SolSer}}--}}
 			});
 		});
 	});
-	
+
 	function habilitarBotonConciliado() {
 		const btnConciliado = document.getElementById('btn-conciliado');
 		if (btnConciliado) {
@@ -1138,9 +1138,9 @@ RM N° {{--{{$SolicitudServicio->ID_SolSer}}--}}
 			btnConciliado.style.pointerEvents = 'auto';
 			btnConciliado.style.opacity = '1';
 			btnConciliado.innerHTML = '<i class="fas fa-clipboard-check"></i> {{__("adminlte::message.solserstatusconciliado")}}';
-			
+
 			console.log('✅ Botón "Conciliado" habilitado exitosamente');
-			
+
 			// Notificación visual
 			if (typeof Swal !== 'undefined') {
 				Swal.fire({

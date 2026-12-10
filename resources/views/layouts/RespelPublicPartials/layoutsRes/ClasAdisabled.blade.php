@@ -21,6 +21,7 @@
 	<option {{$Respels->ARespelClasf4741 == 'A1150' ? 'selected' : '' }}>A1150</option>
 	<option {{$Respels->ARespelClasf4741 == 'A1160' ? 'selected' : '' }}>A1160</option>
 	<option {{$Respels->ARespelClasf4741 == 'A1170' ? 'selected' : '' }}>A1170</option>
+    <option {{$Respels->ARespelClasf4741 == 'A1180' ? 'selected' : '' }}>A1180</option>
 	<option {{$Respels->ARespelClasf4741 == 'A1181' ? 'selected' : '' }}>A1181</option>
 	<option {{$Respels->ARespelClasf4741 == 'A2010' ? 'selected' : '' }}>A2010</option>
 	<option {{$Respels->ARespelClasf4741 == 'A2020' ? 'selected' : '' }}>A2020</option>

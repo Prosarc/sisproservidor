@@ -148,7 +148,7 @@ return [
     'Paso 1'                  => 'Paso 1',
     'Paso 2'                  => 'Paso 2',
     'Paso 3'                  => 'Paso 3',
-    
+
     // rol
     'Programador'             => 'Programador',
     'AdministradorPlanta'     => 'AdministradorPlanta',
@@ -164,7 +164,7 @@ return [
     'Comercial'               => 'Comercial',
     'AsistenteComercial'      => 'AsistenteComercial',
     'Cliente'                 => 'Cliente',
-    
+
     // form
     'seemore'                 => 'Ver Más',
     'seemoredetails'          => 'Ver más detalles',
@@ -328,7 +328,7 @@ return [
 
     // sede
     'csedeindex'              => 'Lista de sedes',
-    'sclientmenu'             => 'Sedes del cliente',  
+    'sclientmenu'             => 'Sedes del cliente',
     'sclititleh2'             => 'Sede Principal',
     'scliotrotelefono'        => 'Otro teléfono',
     'sclientsede'             => 'Sede',
@@ -360,7 +360,7 @@ return [
     'sedesgener'              => 'Sedes del Generador',
     'sgenerlist'              => 'Lista de las Sedes del Generador',
     'sgenernamesede'          => 'Nombre de la Sede',
-    
+
     // area
     'areatitle'               => 'Áreas',
     'areaname'                => 'Nombre del Área',
@@ -523,8 +523,8 @@ return [
     'userstatusinactive'      => 'Inactivo',
     'userstatusactive'        => 'Activo',
     'userchangepassword'      => 'Cambiar contraseña',
-    
-    // 
+
+    //
     'prosarccorto'            => 'Prosarc S.A. ESP.',
     'prosarclargo'            => 'Protección, Servicios Ambientales, Respel de Colombia S.A. ESP.',
     'Appname'                 => 'SisPRO',
@@ -737,7 +737,7 @@ return [
     'solsershowcantitotal'    => 'Totales:',
     'solsersupportpay'        => 'Soporte de pago',
     'solsersupportpaydescript' => 'Adjunte el soporte de pago ya que su solicitud es inferior de <b>500kg</b>.',
-    
+
     //Status Solicitud de Servicio
     'solserstatusaprobado'    => 'Aprobar',
     'solserstatusrechazado'   => 'Rechazar',
@@ -828,11 +828,11 @@ return [
 
 
 
-    
+
 
     // Name PDF
     'generatemanicargpdf'     => 'Manifiesto de Carga',
-    
+
     //Modulo de cotizaciones
     'cotizaMenu'            => 'Cotizacion',
     'fechasolicitud'        => 'Fecha de Cotizacion',
@@ -847,6 +847,6 @@ return [
     'pretratadd'            => 'Añadir Pretratamiento',
     'optionadd'             => 'Añadir Opción',
     'status'                => 'Estado',
-    'MenuCotizaciones'      => 'Lista de cotizaciones',   
-    'MenuCotizacionesTitle' => 'Cotizaciones', 
+    'MenuCotizaciones'      => 'Lista de cotizaciones',
+    'MenuCotizacionesTitle' => 'Cotizaciones',
 ];

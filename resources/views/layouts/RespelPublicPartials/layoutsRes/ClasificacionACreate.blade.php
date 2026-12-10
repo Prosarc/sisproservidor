@@ -21,6 +21,7 @@
 	<option value="A1150">A1150</option>
 	<option value="A1160">A1160</option>
 	<option value="A1170">A1170</option>
+    <option value="A1180">A1180</option>
 	<option value="A1181">A1181</option>
 	<option value="A2010">A2010</option>
 	<option value="A2020">A2020</option>

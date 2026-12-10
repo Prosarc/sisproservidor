@@ -14,6 +14,7 @@ class VerificarPagoController extends Controller
 {
     public function verificar(Request $request)
     {
+        log::info('VerificarPago recibido', ['body' => $request->all()]);
         $bsuid       = trim((string) $request->input('bsuid'));
         $telefono    = trim((string) $request->input('numberPhone'));
         // WATI deja la variable literal ({{BSUID}}) cuando el contacto no la tiene
@@ -22,8 +23,9 @@ class VerificarPagoController extends Controller
         $monto       = $request->input('monto');
         // Margen de días aceptado para la fecha del comprobante (0 = solo hoy)
         $diasMargen  = (int) $request->input('diasMargen', 30);
+        $idSolicitud = $request->input('idSolicitud');
 
-        Log::info('VerificarPago iniciado', ['phone' => $numberPhone, 'monto' => $monto, 'diasMargen' => $diasMargen]);
+        Log::info('VerificarPago iniciado', ['phone' => $numberPhone, 'monto' => $monto, 'diasMargen' => $diasMargen, 'idSolicitud' => $idSolicitud]);
 
         if (!$numberPhone) {
             Log::warning('VerificarPago: falta numberPhone y bsuid', ['body' => array_keys($request->all())]);
@@ -41,8 +43,9 @@ class VerificarPagoController extends Controller
             @unlink($resultado);
         }
 
-        $job = new VerificarPagoWati($numberPhone, $monto, $diasMargen);
+        $job = new VerificarPagoWati($numberPhone, $monto, $diasMargen, $idSolicitud);
         $job->handle();
+        log::info('VerificarPago retorna: ', ['job' => json_encode($job)]);
 
         return response()->json(['ok' => true], 200);
     }
@@ -78,8 +81,13 @@ class VerificarPagoController extends Controller
                 $idSolicitud = $datos->idSolicitud;
                 $idCliente = (int) $request->input('idCliente');
                 log::info('Este es el ID del cliente recibido: ' . $idCliente);
-                $service = new CreateSolicitudExpressService();
-                $solicitudServicio = $service->createSolicitud($idCliente, $idSolicitud);
+                log::info('Esta es la información de la solicitud obtenida: ' . json_encode($datos));
+
+                if($datos->estado === 'Pagado') {
+                    $service = new CreateSolicitudExpressService();
+                    $solicitudServicio = $service->createSolicitud($idCliente, $idSolicitud);
+                    log::info('SolicitudServicio creada con ID CHATBOT: ' . $solicitudServicio->ID_SolSer);
+                }
                 } catch (\Exception $e) {
                     Log::error('Error al crear SolicitudServicio: ' . $e->getMessage());
                     return response()->json([

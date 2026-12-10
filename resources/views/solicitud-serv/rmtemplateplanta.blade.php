@@ -423,6 +423,15 @@ footer {
                         <td style='border:none; border-top:none;padding:0cm 1.4pt 0cm 1.4pt;height:22.8pt'>
                         </td>
 
+                        <td style='border:none; border-top:none;padding:0cm 1.4pt 0cm 1.4pt;height:22.8pt'>
+                        </td>
+
+                        <td style='border:none; border-top:none;padding:0cm 1.4pt 0cm 1.4pt;height:22.8pt'>
+                        </td>
+
+                        <td style='border:none; border-top:none;padding:0cm 1.4pt 0cm 1.4pt;height:22.8pt'>
+                        </td>
+
                         <td style='border:solid windowtext 1.0pt; border-top:none;padding:0cm 1.4pt 0cm 1.4pt;height:22.8pt'>
                             <p class=MsoNormal align=center style='margin-bottom:0cm;text-align:center; line-height:normal'><b><span style='font-size:7.0pt;font-family:"Arial",sans-serif'>PESO TOTAL ENTREGADO KG</span></b></p>
                         </td>

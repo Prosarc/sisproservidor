@@ -208,7 +208,7 @@ Solicitud de servicio N° {{$SolicitudServicio->ID_SolSer}}
 											<label style="margin-left: 10px; margin-right:10px" data-placement="auto" data-trigger="hover" data-html="true" data-toggle="popover" data-delay='{"show": 200}' title="<b>Soporte de Pago</b>" data-content="{{in_array(Auth::user()->UsRol, Permisos::CLIENTE) ? 'Aun no ha adjuntado un soporte de pago para esta solicitud de servicio' : 'El cliente no ha adjuntado un soporte de pago para esta solicitud de servicio'}}" class="pull-left"><a href="#" class="btn btn-default"><i class="fas fa-file-pdf fa-lg"></i> Soporte</a></label>
 										@endif
 									@endif
-									
+
 								     @if(in_array(Auth::user()->UsRol, Permisos::COMERCIALEXPRESS) || in_array(Auth::user()->UsRol2, Permisos::COMERCIALEXPRESS))
                                         <label style="margin-left: 10px; margin-right:10px" data-placement="auto" data-trigger="hover" data-html="true" data-toggle="popover" data-delay='{"show": 200}' title="<b>Repetir Solicitud de Servicio</b>" data-content="Puede repetir esta solicitud para crear una nueva con los mismos datos" class="pull-left"><a href='#' data-toggle='modal' data-target='#ModalRepeat' class="btn btn-info"><i class="fas fa-copy"></i> Duplicar</a></label>
                                     @endif
@@ -331,7 +331,7 @@ Solicitud de servicio N° {{$SolicitudServicio->ID_SolSer}}
 												<div style="font-size: 5em; color: #f39c12; text-align: center; margin: auto;">
 													<i class="fas fa-exclamation-triangle"></i>
 													<span style="font-size: 0.3em; color: black;"><p>¿Seguro(a) desea repetir la solicitud <b>N° {{$SolicitudServicio->ID_SolSer}}</b>?</p></span>
-												</div> 
+												</div>
 												<div class="form-group col-md-12">
 													<label  color: black; text-align: left;" data-placement="auto" data-trigger="hover" data-html="true" data-toggle="popover" title="Observaciones <b>(Opcional)</b>" data-content="En este campo puede redactar sus observaciones con relación a esta solicitud de servicio"><i style="font-size: 1.8rem; color: Dodgerblue;" class="fas fa-info-circle fa-2x fa-spin"></i>Observaciones <b>Opcional</b></label>
 													<small id="caracteresrestantesrepetir" class="help-block with-errors"></small>
@@ -347,7 +347,7 @@ Solicitud de servicio N° {{$SolicitudServicio->ID_SolSer}}
 									</div>
 								</div>
 							{{-- END Modal --}}
-                                
+
 							{{--  Modal --}}
 							<div class="modal modal-default fade in" id="ModalNewObserv" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
 								<div class="modal-dialog" role="document">
@@ -1278,8 +1278,8 @@ Solicitud de servicio N° {{$SolicitudServicio->ID_SolSer}}
 				`);
 				@endif
 				@if(in_array(Auth::user()->UsRol, Permisos::CONDUCTOREXPRESS) || Auth::user()->email == 'logistica@prosarc.com.co')
-				 $('#titulo').append(` 
-					<a href='{{ route('serviceexpress.recibomaterial', $SolicitudServicio->SolSerSlug) }}' class="btn btn-primary" style="margin: 0 1em;">Recibo Material</a> `); 
+				 $('#titulo').append(`
+					<a href='{{ route('serviceexpress.recibomaterial', $SolicitudServicio->SolSerSlug) }}' class="btn btn-primary" style="margin: 0 1em;">Recibo Material</a> `);
 				@endif
 				@if(in_array(Auth::user()->UsRol, Permisos::CONDUCTOREXPRESS) || Auth::user()->email == 'logistica@prosarc.com.co')
                 $('#titulo').append(`

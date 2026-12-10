@@ -41,9 +41,9 @@ class CertificadoController extends Controller
             abort(403, "El usuario no tiene un personal asignado. Contacte al administrador del sistema.");
         }
         $clienteStatus = Cliente::where('ID_Cli', $clienteID)->first('CliStatus');
-        if ($clienteStatus && $clienteStatus->CliStatus == 'Bloqueado') {
+        /* if ($clienteStatus && $clienteStatus->CliStatus == 'Bloqueado') {
             abort(403, "el acceso a la lista de certificados se encuentra bloqueado, comuniquese con su asesor comercial en PROSARC S.A. ESP");
-        }
+        } */
         return $clienteID;
     }
 
