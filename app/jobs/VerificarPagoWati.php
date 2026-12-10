@@ -319,6 +319,9 @@ class VerificarPagoWati implements ShouldQueue
 
     private function guardarResultado(array $resultado): void
     {
+        if ($this->idSolicitud !== null) {
+            $resultado['idSolicitud'] = $this->idSolicitud;
+        }
         $carpeta = storage_path('app/verificaciones');
         if (!file_exists($carpeta)) mkdir($carpeta, 0755, true);
 

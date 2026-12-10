@@ -15,8 +15,7 @@ class SolicitudExpressController extends Controller
 {
     /**
      * Endpoint unificado de solicitudes express.
-     * - INSERT cuando llega `tipoResiduo`.
-     * - UPDATE (idCliente, localidad, estado, RequiereContrato, peso/precio) en caso contrario.
+     * Crea una solicitud o actualiza sus datos y tipos de residuo.
      */
     public function solicitud(Request $request)
     {
@@ -33,29 +32,34 @@ class SolicitudExpressController extends Controller
 
             $sinIdSolicitud = !$idSolicitud || !is_numeric($idSolicitud) || $idSolicitud == '@idSolicitud';
 
-            // Mientras la fila tenga idSolicitud = 0, Wati la referencia con el id de la fila.
+            // Compatibilidad con solicitudes provisionales creadas antes de este cambio.
             $placeholder = $sinIdSolicitud ? null
                 : SolicitudExpress::where('id', (int) $idSolicitud)->where('idSolicitud', 0)->first();
-
-            // Al llegar el residuo se le asigna su idSolicitud real y sigue el flujo normal.
-            if ($placeholder && $tipoResiduo) {
-                $idSolicitud = (int) DB::table('solicitudes_express')->max('idSolicitud') + 1;
-                $placeholder->update(['idSolicitud' => $idSolicitud]);
-                $placeholder = null;
+            if ($placeholder && SolicitudExpress::where('idSolicitud', (int) $idSolicitud)->exists()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'El identificador corresponde a una solicitud y a una fila provisional; no se puede resolver con seguridad.',
+                ], 409);
             }
 
-            // INSERT: llega tipoResiduo, o no hay idSolicitud válido (solo idCliente)
+            // Crear la solicitud o agregar un residuo a una solicitud existente.
             if ($tipoResiduo || $sinIdSolicitud) {
-                if ($sinIdSolicitud) {
-                    // Solo idCliente: placeholder en 0. Con residuo: idSolicitud nuevo.
-                    $idSolicitud = $tipoResiduo ? (int) DB::table('solicitudes_express')->max('idSolicitud') + 1 : 0;
-                } else {
-                    $idSolicitud = (int) $idSolicitud;
+                if ($tipoResiduo === '@residuo') {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'tipoResiduo debe contener un residuo real.',
+                    ], 422);
                 }
 
-                $datos = ['idSolicitud' => $idSolicitud];
-                if ($tipoResiduo && $tipoResiduo !== '@residuo') {
-                    $datos['tipoResiduo'] = $tipoResiduo;
+                $datos = [];
+                if ($tipoResiduo) {
+                    $datos['tipoResiduo'] = trim($tipoResiduo);
+                    if ($datos['tipoResiduo'] === '' || mb_strlen($datos['tipoResiduo']) > 100) {
+                        return response()->json([
+                            'success' => false,
+                            'message' => 'tipoResiduo debe contener entre 1 y 100 caracteres.',
+                        ], 422);
+                    }
                 }
 
                 if ($request->has('idCliente')) {
@@ -86,31 +90,63 @@ class SolicitudExpressController extends Controller
                     $datos['precio'] = $parsed['precio'];
                 }
 
-                $solicitud = null;
+                $guardar = function () use ($sinIdSolicitud, $idSolicitud, $placeholder, $datos) {
+                    if ($sinIdSolicitud) {
+                        $datos['idSolicitud'] = 0;
+                        $base = SolicitudExpress::create($datos);
+                        $base->update(['idSolicitud' => $this->siguienteIdSolicitud()]);
+                        return $base->fresh();
+                    }
 
-                if (!$sinIdSolicitud && isset($datos['tipoResiduo'])) {
-                    $base = SolicitudExpress::where('idSolicitud', $idSolicitud)->orderBy('id')->first();
-
-                    if ($base && $base->tipoResiduo === null) {
-                        // Fila creada en pasos previos sin residuo: se completa en vez de duplicar.
-                        $base->update($datos);
-                        $solicitud = $base->fresh();
-                    } elseif ($base) {
-                        // Residuo adicional: hereda los datos comunes de la solicitud.
-                        foreach (['idCliente', 'idSede', 'localidad', 'peso', 'precio', 'RequiereContrato'] as $campo) {
-                            if (!array_key_exists($campo, $datos) && $base->$campo !== null) {
-                                $datos[$campo] = $base->$campo;
+                    $base = SolicitudExpress::where('idSolicitud', (int) $idSolicitud)
+                        ->orderBy('id')->lockForUpdate()->first();
+                    if (!$base && $placeholder) {
+                        $base = SolicitudExpress::where('id', $placeholder->id)
+                            ->where('idSolicitud', 0)->lockForUpdate()->first();
+                        if ($base) {
+                            // En SQLite, adquirir el bloqueo de escritura antes de calcular el ID.
+                            if (DB::connection()->getDriverName() === 'sqlite') {
+                                DB::table('solicitudes_express')->where('id', $base->id)->update(['idSolicitud' => 0]);
                             }
+                            $datos['idSolicitud'] = $this->siguienteIdSolicitud();
                         }
                     }
+                    if (!$base) {
+                        return null;
+                    }
+
+                    if (isset($datos['tipoResiduo']) && $base->tipoResiduo) {
+                        $residuos = array_map('trim', explode(',', $base->tipoResiduo));
+                        if (!in_array($datos['tipoResiduo'], $residuos, true)) {
+                            $residuos[] = $datos['tipoResiduo'];
+                        }
+                        $datos['tipoResiduo'] = implode(', ', $residuos);
+                    }
+                    if (isset($datos['tipoResiduo']) && mb_strlen($datos['tipoResiduo']) > 100) {
+                        return response()->json([
+                            'success' => false,
+                            'message' => 'Los residuos seleccionados superan el límite de 100 caracteres.',
+                        ], 422);
+                    }
+                    $base->update($datos);
+                    return $base->fresh();
+                };
+                $solicitud = $sinIdSolicitud || $placeholder
+                    ? $this->conBloqueoIdentificador($guardar)
+                    : DB::transaction($guardar);
+
+                if ($solicitud instanceof \Illuminate\Http\JsonResponse) {
+                    return $solicitud;
                 }
 
-                $solicitud = $solicitud ?? SolicitudExpress::create($datos);
-
-                // Placeholder: se devuelve el id de la fila como referencia para Wati.
-                if ($sinIdSolicitud && !$tipoResiduo) {
-                    $idSolicitud = $solicitud->id;
+                if (!$solicitud) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'No se encontraron registros para ese idSolicitud',
+                    ], 404);
                 }
+
+                $idSolicitud = $solicitud->idSolicitud;
 
                 return response()->json([
                     'success'     => true,
@@ -220,6 +256,41 @@ class SolicitudExpressController extends Controller
                 'success' => false,
                 'message' => 'Error interno al procesar la solicitud',
             ], 500);
+        }
+    }
+
+    private function siguienteIdSolicitud(): int
+    {
+        return max(
+            (int) DB::table('solicitudes_express')->max('idSolicitud'),
+            (int) DB::table('solicitudes_express')->max('id')
+        ) + 1;
+    }
+
+    private function conBloqueoIdentificador(callable $guardar)
+    {
+        $conexion = DB::connection();
+        $driver = $conexion->getDriverName();
+        if ($driver === 'sqlite') {
+            return DB::transaction($guardar);
+        }
+        if ($driver !== 'mysql') {
+            throw new \RuntimeException('El bloqueo de solicitudes express requiere MySQL o SQLite.');
+        }
+
+        $nombre = 'solicitud_express_' . sha1($conexion->getDatabaseName());
+        $bloqueo = $conexion->selectOne('SELECT GET_LOCK(?, 10) AS adquirido', [$nombre]);
+        if ((int) $bloqueo->adquirido !== 1) {
+            throw new \RuntimeException('No se pudo adquirir el bloqueo para crear la solicitud.');
+        }
+
+        try {
+            return DB::transaction($guardar);
+        } finally {
+            $resultado = $conexion->selectOne('SELECT RELEASE_LOCK(?) AS liberado', [$nombre]);
+            if ((int) $resultado->liberado !== 1) {
+                Log::error('No se pudo liberar el bloqueo de solicitudes express.');
+            }
         }
     }
 
