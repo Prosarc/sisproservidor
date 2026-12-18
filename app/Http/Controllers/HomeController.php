@@ -188,10 +188,6 @@ class HomeController extends Controller
                 # code...
                 break;
 
-            case 'value':
-                # code...
-                break;
-
             default:
                 return view('home', compact('Vehiculos'));
                 break;

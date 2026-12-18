@@ -73,12 +73,20 @@
      }
  </style>
  {{-- Modal --}}
- <input type="checkbox" id="cerrar">
-<label for="cerrar" id="btn-cerrar">X</label>
+<input type="checkbox" id="cerrar" style="display: none;">
 
- <div class="modal">
-     <div class="contenido">
-         <img src="/img/Comunicados/embalaje.png" alt="" style="width: 80%; height: auto;">
-     </div>
- </div>
+<div class="modal" style="display: flex; justify-content: center; align-items: center; padding: 15px; box-sizing: border-box;">
+    <div class="contenido" style="width: 100%; max-width: 1100px; max-height: 90vh; display: flex; justify-content: center; align-items: center;">
+        <div class="modal-wrapper" style="position: relative; width: 100%; max-width: 100%; display: inline-block;">
+            <label for="cerrar" id="btn-cerrar" style="position: absolute; top: 10px; right: 10px; z-index: 99; background: rgba(0, 0, 0, 0.7); color: #fff; width: 35px; height: 35px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; font-weight: bold; font-size: 18px; box-shadow: 0 2px 5px rgba(0,0,0,0.3);">X</label>
+            <img src="/img/Comunicados/embalaje.png?v={{ time() }}" alt="Planifiquemos juntos el cierre de año 2026" style="width: 100%; height: auto; max-height: 90vh; object-fit: contain; display: block; border-radius: 8px;">
+        </div>
+    </div>
+</div>
+
+<style>
+    #cerrar:checked ~ .modal {
+        display: none !important;
+    }
+</style>
 {{-- End Modal --}}

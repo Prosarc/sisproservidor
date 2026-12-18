@@ -502,7 +502,7 @@ function RequeRespel(id_div, contador, Id_Respel){
 					safeSwitchSet(auditoriaEl, 'onText', '<i class="fas fa-check"></i>');
 					safeSwitchSet(auditoriaEl, 'offText', '<i class="fas fa-times"></i>');
 				}
-				switch (res.Tarifatipo) {
+				/*switch (res.Tarifatipo) {
 					case 'Kg':
 						$('#SolResTypeUnidad'+id_div+contador).prop('required',false);
 						$('#SolResTypeUnidad'+id_div+contador).val('');
@@ -538,7 +538,7 @@ function RequeRespel(id_div, contador, Id_Respel){
 						$('#SolResTypeUnidad'+id_div+contador).append('<option value="99">Unidad</option>');
 						Selects();
 						$('#RespelCantidadTipo'+id_div+contador).show();
-				}
+				}*/
 			}
 			else{
 				HiddenRequeRespel(id_div, contador);
