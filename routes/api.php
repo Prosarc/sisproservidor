@@ -33,6 +33,8 @@ Route::group(['prefix' => 'v1'], function () {
 
     // Endpoint unificado de solicitudes (crea y actualiza todo)
     Route::post('/solicitud', 'Api\SolicitudExpressController@solicitud');
+    Route::get('/solicitud/{idSolicitud}', 'Api\SolicitudExpressController@tiposResiduo')
+        ->where('idSolicitud', '[0-9]+');
 
     // Webhook para Wati - recepción de documentos
     Route::post('/webhook/wati', 'WebhookController@wati');

@@ -65,6 +65,11 @@ class SolicitudExpressResiduosTest extends TestCase
             'idSolicitud' => $id, 'peso' => 'Microgenerador < 12 Kg - $60.000',
         ])->assertOk()->assertJsonPath('data.precio', 60000);
 
+        $this->getJson('/api/v1/solicitud/' . $id)
+            ->assertOk()
+            ->assertJsonPath('idSolicitud', $id)
+            ->assertJsonPath('data.tipoResiduo', 'Biosanitarios, Químicos, Cortopunzantes');
+
         $this->assertDatabaseCount('solicitudes_express', 2);
         $this->assertDatabaseHas('solicitudes_express', [
             'idSolicitud' => $id, 'idCliente' => 7, 'idSede' => 11,
@@ -76,6 +81,11 @@ class SolicitudExpressResiduosTest extends TestCase
             'id' => 89, 'idSolicitud' => 86, 'tipoResiduo' => 'Biosanitarios',
             'idCliente' => 7, 'estado' => 'En proceso', 'peso' => null,
         ]);
+    }
+
+    public function test_get_tipos_residuo_devuelve_404_si_no_existe_la_solicitud(): void
+    {
+        $this->getJson('/api/v1/solicitud/999')->assertNotFound();
     }
 
     public function test_residuo_con_identificador_inexistente_no_crea_una_fila_huerfana(): void
