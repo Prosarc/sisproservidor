@@ -9,20 +9,20 @@
 	</div>
 	<div class="col-md-6 form-group has-feedback" id="Controlada0" hidden=""></div>
 	<div id="RespelData`+id_div+contadorRespel[id_div]+`">
-		<div id="RespelCantidadTipo`+id_div+contadorRespel[id_div]+`">
+		<!--div id="RespelCantidadTipo`+id_div+contadorRespel[id_div]+`">
 			<div class="form-group col-md-6 collapse in ContentRespel`+id_div+contadorRespel[id_div]+`">
-				<label data-placement="auto" data-trigger="hover" data-html="true" data-toggle="popover" title="<b>{{ __('adminlte::message.solsertypeunidad') }}</b>" data-content="{{ __('adminlte::message.solsertypeunidaddescrit') }}"><i style="font-size: 1.8rem; color: Dodgerblue;" class="fas fa-info-circle fa-2x fa-spin"></i>{{ __('adminlte::message.solsertypeunidad') }}</label>
+				<label data-placement="auto" data-trigger="hover" data-html="true" data-toggle="popover" title="<b> __('adminlte::message.solsertypeunidad') }}</b>" data-content=" __('adminlte::message.solsertypeunidaddescrit') }}"><i style="font-size: 1.8rem; color: Dodgerblue;" class="fas fa-info-circle fa-2x fa-spin"></i> __('adminlte::message.solsertypeunidad') }}</label>
 				<select required name="SolResTypeUnidad[`+id_div+`][]" id="SolResTypeUnidad`+id_div+contadorRespel[id_div]+`" class="form-control">
-					<option value="">{{ __('adminlte::message.select') }}</option>
-					<option value="99">{{ __('adminlte::message.solserunidad1') }}</option>
-					<option value="98">{{ __('adminlte::message.solserunidad2') }}</option>
+					<option value=""> __('adminlte::message.select') }}</option>
+					<option value="99"> __('adminlte::message.solserunidad1') }}</option>
+					<option value="98"> __('adminlte::message.solserunidad2') }}</option>
 				</select>
 			</div>
 			<div class="form-group col-md-6 collapse in ContentRespel`+id_div+contadorRespel[id_div]+`">
-				<label data-placement="auto" data-trigger="hover" data-html="true" data-toggle="popover" title="<b>{{ __('adminlte::message.solsercantidad') }}</b>" data-content="{{ __('adminlte::message.solsercantidaddescrit') }}"><i style="font-size: 1.8rem; color: Dodgerblue;" class="fas fa-info-circle fa-2x fa-spin"></i>{{ __('adminlte::message.solsercantidad') }}</label>
+				<label data-placement="auto" data-trigger="hover" data-html="true" data-toggle="popover" title="<b> __('adminlte::message.solsercantidad') }}</b>" data-content=" __('adminlte::message.solsercantidaddescrit') }}"><i style="font-size: 1.8rem; color: Dodgerblue;" class="fas fa-info-circle fa-2x fa-spin"></i> __('adminlte::message.solsercantidad') }}</label>
 				<input type="number" step=".1" min="0" class="form-control numberKg" id="SolResCantiUnidad`+id_div+contadorRespel[id_div]+`" name="SolResCantiUnidad[`+id_div+`][]">
 			</div>
-		</div>
+		</div-->
 		
 		<div class="form-group col-md-6 collapse in ContentRespel`+id_div+contadorRespel[id_div]+`">
 			<label data-placement="auto" data-trigger="hover" data-html="true" data-toggle="popover" title="<b>{{ __('adminlte::message.solsercantidadkg') }}</b>" data-content="{{ __('adminlte::message.solsercantidadkgdescrit') }}"><i style="font-size: 1.8rem; color: Dodgerblue;" class="fas fa-info-circle fa-2x fa-spin"></i>{{ __('adminlte::message.solsercantidadkg') }}</label>
