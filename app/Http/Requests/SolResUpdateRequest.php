@@ -27,7 +27,7 @@ class SolResUpdateRequest extends FormRequest
             'SolResEmbalaje' 		=> 'required|numeric|max:99|min:86',
 			'SolResKgEnviado'		=> 'max:999999|required|numeric',
 			'SolResTypeUnidad' 		=> 'nullable|in:Unidad,Litros|required_with_all:SolResCantiUnidad',
-			'SolResCantiUnidad'		=> 'max:50000|nullable|numeric|required_with_all:SolResTypeUnidad',
+			'SolResCantiUnidad'		=> 'max:100000|nullable|numeric|required_with_all:SolResTypeUnidad',
 			'SolResAlto'			=> 'max:20|nullable|numeric|required_with_all:SolResAncho|required_with_all:SolResProfundo',
 			'SolResAncho'			=> 'max:20|nullable|numeric|required_with_all:SolResAlto|required_with_all:SolResProfundo',
 			'SolResProfundo'		=> 'max:20|nullable|numeric|required_with_all:SolResAncho|required_with_all:SolResAlto',

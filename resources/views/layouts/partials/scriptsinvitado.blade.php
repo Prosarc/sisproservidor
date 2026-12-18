@@ -174,7 +174,7 @@ $(document).ready(function() {
 		$('.numberDimension').inputmask({ alias: 'numeric', max:20, rightAlign:false});
 	}
 	function numeroKg(){
-		$('.numberKg').inputmask({ alias: 'numeric', max:50000, rightAlign:false});
+		$('.numberKg').inputmask({ alias: 'numeric', max:100000, rightAlign:false});
 	}
 </script>
 <script type="text/javascript">

@@ -51,7 +51,7 @@
 				<option value="86">{{ __('adminlte::message.solserembaja14') }}</option>
 			</select>
 		</div>
-		<div class="form-group col-md-6 collapse in ContentRespel`+id_div+contadorRespel[id_div]+`">			
+		<div class="form-group col-md-6 collapse in ContentRespel`+id_div+contadorRespel[id_div]+`">
 			<label data-placement="auto" data-trigger="hover" data-html="true" data-toggle="popover" title="<b>Cantidad de embalaje</b>" data-content="Cantidad de unidades de embalaje declaradas (canecas, bolsas, cajas, etc.). <b>Nota:</b> Para bolsas puede ser un aproximado."><i style="font-size: 1.8rem; color: Dodgerblue;" class="fas fa-info-circle fa-2x fa-spin"></i>Cantidad de embalaje</label>
 			<small class="help-block with-errors">*</small>
 			<input type="number" min="0" class="form-control" id="SolResCantEmbalaje`+id_div+contadorRespel[id_div]+`" name="SolResCantEmbalaje[`+id_div+`][]" required>
@@ -131,7 +131,7 @@
 				</div>
 				<div class="form-group col-md-6">
 					<label data-placement="auto" data-trigger="hover" data-html="true" data-toggle="popover" title="<b>Tratamiento Auditable</b>" data-content="<p style='width: 50%'> Se requiere que el tratamiento del residuo sea auditado por personal del Cliente/Generador ">
-						<label for="SolResAuditoria`+id_div+contadorRespel[id_div]+`">Requiere Auditoria</label> 
+						<label for="SolResAuditoria`+id_div+contadorRespel[id_div]+`">Requiere Auditoria</label>
 						<div style="width: 100%; height: 34px;">
 							<input type="checkbox" class="auditoriaswitch" id="SolResAuditoria`+id_div+contadorRespel[id_div]+`" data-name="SolResAuditoriaX`+id_div+contadorRespel[id_div]+`"/>
 							<input type="text" id="SolResAuditoriaX`+id_div+contadorRespel[id_div]+`" name="SolResAuditoria[`+id_div+`][]" hidden value="0">

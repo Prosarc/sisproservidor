@@ -50,7 +50,7 @@ Editar Código
                                     <div class="col-md-3">
                                         <label for="FK_VCSolSer">Solicitud de Servicio (Número)</label>
                                         <input class="form-control" id="FK_VCSolSer" name="FK_VCSolSer" type="number"
-                                            min="0" max="50000" value="{{$verificationCode->FK_VCSolSer}}">
+                                            min="0" max="100000" value="{{$verificationCode->FK_VCSolSer}}">
                                     </div>
 
                                     <div class="col-md-3">
@@ -62,7 +62,7 @@ Editar Código
                                     <div class="col-md-3" id="vcrm{{$loop->index}}">
                                         <label for="VC_RM[]">Recibo de Materiales (RM)</label>
                                         <div class="input-group">
-                                            <input id="VC_RM[]" class="form-control" type="number" min="0" max="50000" name="VC_RM[]" value="{{$rm}}">
+                                            <input id="VC_RM[]" class="form-control" type="number" min="0" max="100000" name="VC_RM[]" value="{{$rm}}">
                                             <a onclick="EliminarRM({{$loop->index}})" class="input-group-addon" style=" color: red;"><i
                                                     class="fas fa-trash-alt"></i></a>
                                         </div><br>

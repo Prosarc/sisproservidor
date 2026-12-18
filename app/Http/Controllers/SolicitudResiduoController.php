@@ -273,8 +273,8 @@ if ($request->has('from_recibo') && $request->input('from_recibo') == 'true') {
 return redirect()->route('serviciosexpress.show', ['serviciosexpress' => $id]);
 		} else {
 			$Validate = $request->validate([
-				'SolResKg'  => 'required|numeric|max:50000|nullable',
-				'SolResCantiUnidadRecibida'  => 'numeric|max:50000|nullable',
+				'SolResKg'  => 'required|numeric|max:100000|nullable',
+				'SolResCantiUnidadRecibida'  => 'numeric|max:100000|nullable',
 			]);
 			switch($SolSer->SolSerStatus){
 				case 'Notificado':
@@ -586,8 +586,8 @@ return redirect()->route('serviciosexpress.show', ['serviciosexpress' => $id]);
 		$SolicitudServicio = SolicitudServicio::where('ID_SolSer', $SolRes->FK_SolResSolSer)->first();
 
 		$Validate = $request->validate([
-			'SolResKg'  => 'required|numeric|max:50000|nullable',
-			'SolResCantiUnidadRecibida'  => 'numeric|max:50000|nullable',
+			'SolResKg'  => 'required|numeric|max:100000|nullable',
+			'SolResCantiUnidadRecibida'  => 'numeric|max:100000|nullable',
 		]);
 
 		switch($SolicitudServicio->SolSerStatus){
@@ -1350,8 +1350,8 @@ public function reportesCliente()
 		$SolicitudServicio = SolicitudServicio::where('ID_SolSer', $SolRes->FK_SolResSolSer)->first();
 
 		$Validate = $request->validate([
-			'SolResKg'  => 'required|numeric|max:50000|nullable',
-			'SolResCantiUnidadRecibida'  => 'numeric|max:50000|nullable',
+			'SolResKg'  => 'required|numeric|max:100000|nullable',
+			'SolResCantiUnidadRecibida'  => 'numeric|max:100000|nullable',
 		]);
 
 		switch($SolicitudServicio->SolSerStatus){

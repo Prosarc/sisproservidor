@@ -50,7 +50,7 @@ Crear Código
 
                                     <div class="col-md-3">
                                         <label for="FK_VCSolSer">Solicitud de Servicio (Número)</label>
-                                        <input class="form-control" id="FK_VCSolSer" name="FK_VCSolSer" type="number" min="0" max="50000">
+                                        <input class="form-control" id="FK_VCSolSer" name="FK_VCSolSer" type="number" min="0" max="100000">
                                     </div>
 
                                     <div class="col-md-3">

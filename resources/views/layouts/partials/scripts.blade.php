@@ -200,7 +200,7 @@ $(document).ready(function() {
 		if (!$.fn.inputmask) {
 			return;
 		}
-		$('.numberKg').inputmask({ alias: 'numeric', max:50000, rightAlign:false});
+		$('.numberKg').inputmask({ alias: 'numeric', max:100000, rightAlign:false});
 	}
 </script>
 <script type="text/javascript">
